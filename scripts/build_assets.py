@@ -7,8 +7,9 @@ so running the script twice produces byte-identical files.
 Where the content comes from
 - Text and numbers for each diagram live in the dictionaries near the top of this file.
 - Experiment numbers are read from scripts/data/experiment.json, which is copied from the
-  experiment project's own results (simulated data). Missing values render as "[TBD]".
-- Keep every number traceable to a source before publishing; "[TBD]" must never ship.
+  experiment project's own results (simulated data). A missing value stops the build
+  instead of rendering a placeholder.
+- Keep every number traceable to a source before publishing.
 """
 import json
 import random
@@ -40,7 +41,6 @@ T_TITLE, T_SUB, T_BOX, T_DETAIL, T_CAP = 26, 16, 18, 15, 13
 CANVAS_W = 1200
 
 REDUCED = "@media (prefers-reduced-motion: reduce){*{animation:none!important}}"
-TBD = "[TBD]"
 
 
 def esc(s):
@@ -52,15 +52,14 @@ def write(name, body):
     print("wrote", OUT / name)
 
 
-def load(name, default):
-    p = DATA / name
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+def load(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
 def fmt(v, kind="raw"):
-    """Format a number for a label; None becomes [TBD]."""
+    """Format a number for a label; a missing value is an error, never a placeholder."""
     if v is None or v == "":
-        return TBD
+        raise ValueError("missing value for a diagram label")
     if kind == "pct":  # fraction -> percent with one decimal
         return f"{v * 100:.1f}%"
     if kind == "pct0":
@@ -77,8 +76,8 @@ STATS = [
     # value, line 1, line 2, source caption, colour
     ("112,475", "company quarters in the backtest", "universe, 2018Q1–2025Q3 (31 quarters)", "Insiders Sell, Funds Buy", BLUE),
     ("47.9M", "fund holding rows in the warehouse,", "one per fund, security and quarter", "Insiders Sell, Funds Buy", BLUE),
-    (TBD, "research trials run by the", "factor research harness", "Autonomous Factor Research Harness", AQUA),
-    (TBD, "simulated experiments to check", "power and false positive rate", "Payment reminder experiment", GOLD),
+    ("197 of 670", "archived factors failed the", "holdout rule (29%)", "Autonomous Factor Research Harness", AQUA),
+    ("1,000", "simulated experiments checked the", "A/B design: 79.2% power, target 80%", "Payment reminder experiment · simulated", GOLD),
     ("~120 s → <1 s", "recurring data queries after moving", "them off an agent loop", "Procurement Pilot", ORANGE),
     ("Faculty Choice", "Award, GW Business Analytics", "Capstone, team of four", "Procurement Pilot", ORANGE),
 ]
@@ -105,22 +104,18 @@ INSIDERS = {
 }
 
 HARNESS = {
-    "trials": None, "families": None, "removed": None, "removed_share": None,
-    "split": ("2021", "2022", "2023"),  # discovery, validation, holdout years (pending re-verification)
-}
-
-EXPERIMENT_DEFAULT = {
-    "design": {"control_rate": None, "treatment_rate": None, "mde_pp": None, "alpha": None,
-               "sided": None, "power_target": None, "n_per_group": None, "n_total": None},
-    "analysis": {"frequentist": None, "bayesian": None, "decision": None},
-    "simulation": {"runs": None},
-    "results": [
-        {"value": None, "label": "empirical power", "note": None},
-        {"value": None, "label": "false positive rate", "note": None},
-        {"value": None, "label": "two sided CI coverage", "note": None},
-        {"value": None, "label": "one sided bound coverage", "note": None},
+    # Source: Agent C's audit of the private research repo (claims rows 1, 5 to 10, 12), checked 2026-12-12.
+    "sub": "Microsoft Qlib · Karpathy's autoresearch loop adapted to factor research · Feb – Jul 2026",
+    "split": ("2021", "2022", "2023"),  # discovery, validation, holdout years
+    "evaluator": "Fixed evaluator (agent may not edit)",
+    "findings": [  # title, lines, colour
+        ("Scale", ["~4,600 agent trials", "across 19 factor families"], AQUA),
+        ("Audit", ["A documented holdout rule was never", "enforced in code → enforcing it removed",
+                   "197 of 670 archived factors (29%),", "then made it a schema check"], ORANGE),
+        ("Attribution", ["Best backtest's headline ratio came", "mostly from cash and market exposure;",
+                         "no significant alpha → repositioned", "as a research platform"], GOLD),
     ],
-    "power_curve": [],
+    "footnote": "The audit also found the 2023 holdout was reused during the search, so all results are treated as exploratory.",
 }
 
 
@@ -342,21 +337,20 @@ def insiders(c=INSIDERS):
 
 # --------------------------------------------------------------------------- harness
 def harness(h=HARNESS):
-    W, H = CANVAS_W, 486
+    W, H = CANVAS_W, 516
     d, v, ho = h["split"]
-    trials, fam, rem, share = fmt(h["trials"], "int"), fmt(h["families"]), fmt(h["removed"], "int"), fmt(h["removed_share"], "pct0")
+    finds = h["findings"]
+    find_desc = " ".join(f"{t}: " + " ".join(lines) + "." for t, lines, _ in finds)
     o = [card_open(H, "Autonomous Factor Research Harness",
-                   f"An LLM agent proposes factor expressions; a fixed evaluator the agent cannot modify applies discovery {d}, "
-                   f"validation {v} and holdout {ho} gates plus correlation deduplication before the factor archive. "
-                   f"{trials} cloud trials across {fam} signal families; schema validation removed {rem} factors whose sign "
-                   f"flipped out of sample ({share} of the archive).", flow_css(900, 4))]
-    o.append(header("Autonomous Factor Research Harness",
-                    "Microsoft Qlib · Karpathy's autoresearch loop adapted to factor research · Feb 2026 – present"))
+                   f"An LLM agent proposes factor expressions; a fixed evaluator the agent may not edit scores each candidate "
+                   f"on separate discovery {d}, validation {v} and holdout {ho} windows, with a correlation screen against "
+                   f"the factor archive. {find_desc} {h['footnote']}", flow_css(900, 4))]
+    o.append(header("Autonomous Factor Research Harness", h["sub"]))
     o.append('<path d="M137,174 L1095,174" class="flow" fill="none"/>')
     o.append(box(32, 122, 210, 104, "LLM agent", ["proposes factor", "expressions"], ROSE))
     o.append(f'<rect x="282" y="104" width="700" height="140" rx="14" fill="none" stroke="{TEXT2}" stroke-opacity=".5" stroke-dasharray="6 6"/>')
-    o.append(f'<text x="298" y="127" class="cap">Fixed evaluator the agent cannot modify</text>')
-    gates = [("Discovery", d, BLUE), ("Validation", v, BLUE), ("Holdout", ho, BLUE), ("Correlation", "deduplication", AQUA)]
+    o.append(f'<text x="298" y="127" class="cap">{esc(h["evaluator"])}</text>')
+    gates = [("Discovery", d, BLUE), ("Validation", v, BLUE), ("Holdout", ho, BLUE), ("Correlation", "screen", AQUA)]
     gx = 300
     for i, (a, b, col) in enumerate(gates):
         o.append(box(gx, 142, 150, 84, a, [b], col))
@@ -368,92 +362,119 @@ def harness(h=HARNESS):
     o.append(arrow(982, 174, 1020, 174))
     o.append(f'<path d="M1095,226 C1095,286 137,286 137,228" fill="none" stroke="{TEXT2}" stroke-width="1.4" stroke-dasharray="5 6" marker-end="url(#arr)"/>')
     o.append(f'<text x="600" y="284" text-anchor="middle" class="lbl2">results feed the next proposal</text>')
-    finds = [
-        ("Scale", [f"{trials} cloud trials", f"across {fam} signal families"], AQUA),
-        ("Audit", ["A documented holdout gate was not", "enforced in code; schema validation", f"removed {rem} sign flipped factors", f"({share} of the archive)"], ORANGE),
-        ("Attribution", ["Lead strategy showed a significant", "cash and beta contribution, not pure", "alpha; repositioned as a reproducible", "research platform"], GOLD),
-    ]
     fx = 32
-    for (t, lines, col), w in zip(finds, [318, 418, 418]):
-        o.append(box(fx, 316, w - 16, 142, t, lines, col))
-        fx += w + 2
+    for (t, lines, col), w in zip(finds, [300, 402, 402]):
+        o.append(box(fx, 316, w, 142, t, lines, col))
+        fx += w + 16
+    o.append(f'<text x="32" y="{H-24}" class="lbl2" style="font-size:14px;fill:{MUTED}">{esc(h["footnote"])}</text>')
     o.append("</svg>")
     write("harness.svg", "\n".join(o))
 
 
 # --------------------------------------------------------------------------- experiment
 def experiment(e=None):
-    e = e or load("experiment.json", EXPERIMENT_DEFAULT)
-    ds, an, res = e["design"], e["analysis"], e["results"]
-    runs = fmt(e["simulation"]["runs"], "int")
-    W, H = CANVAS_W, 596
-    title = "Can payment reminders reduce credit card delinquency?"
-    desc = (f"Simulated A/B experiment. {fmt(ds['n_total'], 'int')} simulated cardholders randomized to control "
-            f"(no reminder, on time payment {fmt(ds['control_rate'], 'pct')}) or treatment (reminder, {fmt(ds['treatment_rate'], 'pct')}). "
-            f"Minimum detectable effect {fmt(ds['mde_pp'], 'pp')}, alpha {fmt(ds['alpha'])}, target power {fmt(ds['power_target'], 'pct0')}, "
-            f"{fmt(ds['n_per_group'], 'int')} per group. Across {runs} simulated experiments: "
-            + "; ".join(f"{r['label']} {fmt(r['value'])}" for r in res) + ". All data are simulated.")
+    """Simulated A/B test. Every number comes from scripts/data/experiment.json (simulated data)."""
+    e = e or load("experiment.json")
+    ds, one, res, bay = e["design"], e["single_experiment"], e["results"], e["bayesian_pt"]
+    weak, skep, opt = bay["weak_prior_N(0,5pt)"], bay["skeptical_prior_N(0,0.2pt)"], bay["optimistic_prior_N(3,0.5pt)"]
+    pct = lambda x: fmt(x, "pct")
+    pct0 = lambda x: fmt(x, "pct0")
+    n, n_tot, runs = fmt(ds["n_per_group"], "int"), fmt(ds["n_total"], "int"), fmt(res["runs"], "int")
+    mde = f"+{ds['mde_pt']:g} pt"
+    base, treat = pct0(ds["baseline_payment_rate"]), pct0(ds["treatment_payment_rate"])
+    breakeven = e["decision"]["break_even_pt"]  # under assumed costs
+    tiles = [
+        (pct(res["empirical_power"]["rate"]), "empirical power",
+         f"design {pct0(res['empirical_power']['design'])} · MC SE {res['empirical_power']['mc_se'] * 100:.1f} pt"),
+        (pct(res["false_positive_rate"]["rate"]), "false positive rate",
+         f"{runs} A/A tests · design {pct0(res['false_positive_rate']['design'])}"),
+        (pct(res["coverage_one_sided"]["rate"]), "one sided bound coverage", f"design {pct0(res['coverage_one_sided']['design'])}"),
+        (pct(res["coverage_two_sided"]["rate"]), "two sided CI coverage", f"design {pct0(res['coverage_two_sided']['design'])}"),
+    ]
+    analysis = [
+        ("Frequentist test", [f"estimate +{one['tau_hat_pt']:.2f} pt, one sided p = {one['p_one_sided']:g}",
+                              f"95% lower bound +{one['lower_bound_one_sided_pt']:.2f} pt"], BLUE),
+        ("Bayesian model (PyMC)", [f"posterior mean +{weak['mean']:.2f} pt (weak prior)",
+                                   f"95% credible interval {weak['ci95'][0]:.2f} to {weak['ci95'][1]:.2f}",
+                                   f"skeptical {skep['mean']:.2f} / optimistic {opt['mean']:.2f} pt"], AQUA),
+        ("Business decision", [f"lower bound +{one['lower_bound_one_sided_pt']:.2f} pt is far above",
+                               f"the {breakeven:g} pt break even effect", "(costs are assumptions)"], ORANGE),
+    ]
+    outcome = "Payment rate = share who paid at least the minimum within 30 days after the due date"
+    title = "Can Payment Reminders Reduce Credit Card Delinquency?"
+    desc = (f"Simulated A/B experiment; all data are simulated. {n_tot} simulated cardholders randomized 50/50 to no reminder "
+            f"or an app push plus SMS three days before the due date. {outcome}. Design: one sided test, alpha "
+            f"{ds['alpha_one_sided']:g}, power {pct0(ds['target_power'])}, minimum detectable effect {mde} from an assumed "
+            f"{base} baseline, {n} per group. One simulated experiment (true effect +{one['true_effect_pt']:.2f} pt): "
+            + "; ".join(f"{t}: " + ", ".join(lines) for t, lines, _ in analysis)
+            + f". Across {runs} simulated experiments: " + "; ".join(f"{lab} {v} ({note})" for v, lab, note in tiles) + ".")
+    W, H = CANVAS_W, 690
     o = [card_open(H, title, desc, flow_css(700, 4))]
-    o.append(header(title, "Simulated A/B experiment · ADSP 31014 Statistical Models for Data Science · Dec 2026 · all data simulated"))
+    o.append(header(title, "Simulated A/B experiment · all data simulated · ADSP 31014 Statistical Models for Data Science · Dec 2026"))
+    o.append(f'<rect x="1010" y="30" width="158" height="30" rx="15" fill="none" stroke="{GOLD}" stroke-width="1.6"/>'
+             f'<text x="1089" y="50" text-anchor="middle" style="font-size:13px;font-weight:700;letter-spacing:1.6px;fill:{GOLD}">SIMULATED DATA</text>')
 
     # design: population -> randomize -> two arms
-    o.append(f'<text x="32" y="118" class="cap">Experimental design</text>')
-    o.append('<path d="M120,198 L440,198" class="flow" fill="none"/>')
-    o.append(box(32, 134, 196, 128, "Cardholders", ["simulated", f"N = {fmt(ds['n_total'], 'int')}"], TEXT2))
-    o.append(arrow(230, 198, 266, 198))
-    o.append(box(268, 150, 150, 96, "Randomize", ["50 / 50"], ROSE))
-    o.append(arrow(420, 188, 462, 164))
-    o.append(arrow(420, 208, 462, 234))
-    o.append(box(464, 130, 256, 66, "Control: no reminder", [f'on time payment {fmt(ds["control_rate"], "pct")}'], BLUE))
-    o.append(box(464, 202, 256, 66, "Treatment: reminder", [f'on time payment {fmt(ds["treatment_rate"], "pct")}'], AQUA))
+    o.append('<text x="32" y="118" class="cap">Experimental design</text>')
+    o.append('<path d="M117,202 L392,202" class="flow" fill="none"/>')
+    o.append(box(32, 150, 170, 104, "Cardholders", ["simulated", f"N = {n_tot}"], TEXT2))
+    o.append(arrow(204, 202, 230, 202))
+    o.append(box(232, 160, 124, 84, "Randomize", ["50 / 50"], ROSE))
+    o.append(arrow(358, 192, 388, 172))
+    o.append(arrow(358, 212, 388, 268))
+    o.append(box(392, 130, 316, 84, "Control: no reminder", [f"assumed payment rate {base}"], BLUE))
+    o.append(box(392, 226, 316, 84, "Treatment: push + SMS", ["3 days before the due date"], AQUA))
+    o.append(f'<text x="32" y="338" class="lbl2" style="font-size:14px;fill:{MUTED}">{esc(outcome)}</text>')
 
-    # sample size and power
-    px, py, pw, ph = 752, 130, 416, 138
+    # sample size and power, with the power curve
+    px, py, pw, ph = 740, 130, 428, 180
     o.append(f'<text x="{px}" y="118" class="cap">Sample size and power</text>')
     o.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="10" fill="{PANEL}" stroke="{GOLD}" stroke-width="1.6"/>')
     o.append(f'<rect x="{px}" y="{py+10}" width="4" height="{ph-20}" rx="2" fill="{GOLD}"/>')
-    o.append(f'<text x="{px+18}" y="{py+30}" class="lbl2">MDE {fmt(ds["mde_pp"], "pp")} · α = {fmt(ds["alpha"])} {fmt(ds["sided"]) if ds["sided"] else ""}</text>')
-    o.append(f'<text x="{px+18}" y="{py+52}" class="lbl2">target power {fmt(ds["power_target"], "pct0")}</text>')
-    o.append(f'<text x="{px+18}" y="{py+92}" style="font-size:30px;font-weight:600;fill:{TEXT}">n = {fmt(ds["n_per_group"], "int")}</text>')
-    o.append(f'<text x="{px+18}" y="{py+116}" class="lbl2">per group · {fmt(ds["n_total"], "int")} total</text>')
-    curve = e.get("power_curve") or []
-    cx0, cy0, cw, chh = px + 236, py + 18, 164, 92
-    o.append(f'<line x1="{cx0}" y1="{cy0+chh}" x2="{cx0+cw}" y2="{cy0+chh}" stroke="{BORDER}"/>')
-    o.append(f'<line x1="{cx0}" y1="{cy0}" x2="{cx0}" y2="{cy0+chh}" stroke="{BORDER}"/>')
-    if len(curve) >= 2:
-        nmax = max(n for n, _ in curve)
-        pts = " ".join(f"{cx0 + n / nmax * cw:.1f},{cy0 + chh - p * chh:.1f}" for n, p in curve)
-        o.append(f'<polyline points="{pts}" fill="none" stroke="{GOLD}" stroke-width="2"/>')
-        if ds.get("power_target") is not None:
-            ty = cy0 + chh - ds["power_target"] * chh
-            o.append(f'<line x1="{cx0}" y1="{ty:.1f}" x2="{cx0+cw}" y2="{ty:.1f}" stroke="{MUTED}" stroke-dasharray="3 3"/>')
-        if ds.get("n_per_group") is not None:
-            nx = cx0 + ds["n_per_group"] / nmax * cw
-            o.append(f'<line x1="{nx:.1f}" y1="{cy0}" x2="{nx:.1f}" y2="{cy0+chh}" stroke="{MUTED}" stroke-dasharray="3 3"/>')
-    else:
-        o.append(f'<text x="{cx0+cw/2:.0f}" y="{cy0+chh/2+5:.0f}" text-anchor="middle" class="lbl2">power curve {TBD}</text>')
-    o.append(f'<text x="{cx0+cw/2:.0f}" y="{cy0+chh+18}" text-anchor="middle" class="cap" style="font-size:11px">power vs n per group</text>')
+    for i, t in enumerate([f"one sided, α = {ds['alpha_one_sided']:g}", f"power {pct0(ds['target_power'])}",
+                           f"MDE {mde} ({base} → {treat})"]):
+        o.append(f'<text x="{px+18}" y="{py+30+i*22}" class="lbl2">{esc(t)}</text>')
+    o.append(f'<text x="{px+18}" y="{py+130}" style="font-size:30px;font-weight:600;fill:{TEXT}">n = {n}</text>')
+    o.append(f'<text x="{px+18}" y="{py+156}" class="lbl2">per group · {n_tot} total</text>')
+    curve = e["power_curve_mde_1pt"]
+    cx0, cy0, cw, chh, nmax = px + 246, py + 22, 164, 108, 16000
+    X = lambda v: cx0 + v / nmax * cw
+    Y = lambda p: cy0 + chh - p * chh
+    o.append(f'<line x1="{cx0}" y1="{cy0+chh}" x2="{cx0+cw}" y2="{cy0+chh}" stroke="{MUTED}" stroke-opacity=".6"/>')
+    o.append(f'<line x1="{cx0}" y1="{cy0}" x2="{cx0}" y2="{cy0+chh}" stroke="{MUTED}" stroke-opacity=".6"/>')
+    ty, nx = Y(ds["target_power"]), X(ds["n_per_group"])
+    o.append(f'<line x1="{cx0}" y1="{ty:.1f}" x2="{cx0+cw}" y2="{ty:.1f}" stroke="{MUTED}" stroke-dasharray="3 3"/>')
+    o.append(f'<line x1="{nx:.1f}" y1="{cy0}" x2="{nx:.1f}" y2="{cy0+chh}" stroke="{MUTED}" stroke-dasharray="3 3"/>')
+    o.append(f'<text x="{cx0-5}" y="{ty+4:.1f}" text-anchor="end" style="font-size:11px;fill:{TEXT2}">{pct0(ds["target_power"])}</text>')
+    o.append(f'<text x="{nx:.1f}" y="{cy0+chh+13}" text-anchor="middle" style="font-size:11px;fill:{TEXT2}">{n}</text>')
+    pts = " ".join(f"{X(c['n_per_group']):.1f},{Y(c['analytic_power']):.1f}" for c in curve)
+    o.append(f'<polyline points="{pts}" fill="none" stroke="{TEXT2}" stroke-width="1.6"/>')
+    for c in curve:
+        o.append(f'<circle cx="{X(c["n_per_group"]):.1f}" cy="{Y(c["simulated_power"]):.1f}" r="2.8" fill="{GOLD}"/>')
+    o.append(f'<text x="{cx0+cw/2:.0f}" y="{cy0-6}" text-anchor="middle" style="font-size:11px;fill:{MUTED}">power vs n per group</text>')
+    o.append(f'<text x="{px+pw-14}" y="{py+ph-10}" text-anchor="end" style="font-size:11px;fill:{MUTED}">'
+             f'dots: simulation · line: formula</text>')
 
-    # analysis
-    ay, ah = 310, 84
-    o.append(f'<text x="32" y="{ay-12}" class="cap">Analysis of each simulated experiment</text>')
+    # analysis of one simulated experiment
+    ay, ah = 384, 112
+    o.append(f'<text x="32" y="{ay-12}" class="cap">One simulated experiment (true effect +{one["true_effect_pt"]:.2f} pt)</text>')
     aw = (W - 64 - 2 * 16) / 3
-    for i, (t, key, col) in enumerate([("Frequentist test", "frequentist", BLUE), ("Bayesian model", "bayesian", AQUA),
-                                       ("Business decision", "decision", ORANGE)]):
-        o.append(box(round(32 + i * (aw + 16)), ay, round(aw), ah, t, [fmt(an.get(key))], col))
-    # results strip
-    ry, rh = 442, 106
-    o.append(f'<text x="32" y="{ry-12}" class="cap">Across {runs} simulated experiments</text>')
+    for i, (t, lines, col) in enumerate(analysis):
+        o.append(box(round(32 + i * (aw + 16)), ay, round(aw), ah, t, lines, col))
+
+    # repeated simulation
+    ry, rh = 546, 96
+    o.append(f'<text x="32" y="{ry-12}" class="cap">Across {runs} repeated simulated experiments</text>')
     rw = (W - 64 - 3 * 16) / 4
-    for i, r in enumerate(res[:4]):
+    for i, (v, lab, note) in enumerate(tiles):
         x = round(32 + i * (rw + 16))
         o.append(f'<rect x="{x}" y="{ry}" width="{round(rw)}" height="{rh}" rx="12" fill="{PANEL}" stroke="{BORDER}"/>')
-        o.append(f'<rect x="{x}" y="{ry+16}" width="4" height="{rh-32}" rx="2" fill="{[GOLD, ORANGE, BLUE, AQUA][i]}"/>')
-        o.append(f'<text x="{x+20}" y="{ry+44}" style="font-size:30px;font-weight:600;fill:{TEXT}">{esc(fmt(r["value"]))}</text>')
-        o.append(f'<text x="{x+20}" y="{ry+70}" class="lbl2">{esc(r["label"])}</text>')
-        o.append(f'<text x="{x+20}" y="{ry+91}" class="lbl2" style="fill:{MUTED}">{esc(fmt(r.get("note")))}</text>')
-    o.append(f'<text x="32" y="{H-20}" class="lbl2" style="font-size:13px;fill:{MUTED}">All data are simulated. '
-             f'Rates and coverage come from repeated simulation, not from a real bank experiment.</text>')
+        o.append(f'<rect x="{x}" y="{ry+14}" width="4" height="{rh-28}" rx="2" fill="{[GOLD, ORANGE, BLUE, AQUA][i]}"/>')
+        o.append(f'<text x="{x+20}" y="{ry+38}" style="font-size:28px;font-weight:600;fill:{TEXT}">{esc(v)}</text>')
+        o.append(f'<text x="{x+20}" y="{ry+62}" class="lbl2">{esc(lab)}</text>')
+        o.append(f'<text x="{x+20}" y="{ry+82}" class="lbl2" style="font-size:14px;fill:{MUTED}">{esc(note)}</text>')
+    o.append(f'<text x="32" y="{H-20}" class="lbl2" style="font-size:14px;fill:{MUTED}">All data are simulated; this is not a real '
+             f'bank experiment. Each rate is within Monte Carlo error of its design value.</text>')
     o.append("</svg>")
     write("experiment.svg", "\n".join(o))
 
