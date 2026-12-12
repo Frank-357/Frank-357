@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="t d">
 <title id="t">Insiders Sell, Funds Buy: Who Is Right?</title>
-<desc id="d">Research workflow in six stages. 1. Research question: [TBD]; 2. Financial data: [TBD]; 3. Data engineering: [TBD]; 4. Signal construction: [TBD]; 5. Statistical validation: [TBD]; 6. Findings: [TBD].</desc>
+<desc id="d">Research workflow in six stages. 1. Research question: Do stocks that insiders sell, while funds buy do worse?; 2. Financial data: SEC Form 4 and 13F filings, prices, 31 quarters, 2018Q1–2025Q3; 3. Data engineering: 47.9M fund holding rows in Snowflake, GCS, Cloud Run, Cloud SQL, Databricks; 4. Signal construction: Event date: quarter end + 45 days, 2×2 cells: insiders sell × funds buy; 5. Statistical validation: Clustered t test, block bootstrap, 11 robustness variants; 6. Findings: +1.40 pp, p = 0.45, not significant, winsorized variant: +3.49 pp, p = 0.004. Who did what: Project Lead / PM: Direction and research design, Reviewed 61 of 70 teammate PRs, Merged 100 of the team's 111; My technical work: Signal spec, data model v1, Backtest SQL, statistical tests, Reconciliation, Cloud Run deploy; Teammates built: Form 4 feed and Cloud SQL store, Databricks 13F pipeline, Star schema, app, MCP server; AI assistance: Claude Code on most commits, Drafted 57 of my 97 reviews, I made design and merge calls.</desc>
 <style>
 text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
 .h{font-size:26px;font-weight:600;fill:#e8eef5}
@@ -20,61 +20,79 @@ text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Ar
 </linearGradient>
 <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
 <path d="M0,0 L10,5 L0,10 z" fill="#aab6c8"/></marker>
-<clipPath id="cardclip"><rect x="1" y="1" width="1198" height="518" rx="18"/></clipPath>
+<clipPath id="cardclip"><rect x="1" y="1" width="1198" height="538" rx="18"/></clipPath>
 </defs>
-<rect x="1" y="1" width="1198" height="518" rx="18" fill="url(#cardbg)"/>
+<rect x="1" y="1" width="1198" height="538" rx="18" fill="url(#cardbg)"/>
 <rect x="0" y="0" width="1200" height="5" fill="#800000" clip-path="url(#cardclip)"/>
-<rect x="1" y="1" width="1198" height="518" rx="18" fill="none" stroke="#24304a" stroke-width="1.5"/>
+<rect x="1" y="1" width="1198" height="538" rx="18" fill="none" stroke="#24304a" stroke-width="1.5"/>
 
 <text x="32" y="52" class="h">Insiders Sell, Funds Buy: Who Is Right?</text>
-<text x="32" y="80" class="sub">Project Lead · team of four · ADSP 31011 Cloud-Native Data Engineering · Oct – Dec 2026</text>
-<path d="M72,160 L998,160 L998,233 L202,233 L202,306 L1128,306" class="flow" fill="none"/>
-<rect x="32" y="116" width="340" height="88" rx="10" fill="#131d31" stroke="#e07a8a" stroke-width="1.6"/>
-<rect x="32" y="126" width="4" height="68" rx="2" fill="#e07a8a"/>
-<text x="50" y="145" class="num">01</text>
-<text x="80" y="145" style="font-size:18px;font-weight:600;fill:#e8eef5">Research question</text>
-<text x="50" y="170" class="lbl2">[TBD]</text>
+<text x="32" y="80" class="sub">Project Lead / PM · team of four · ADSP 31011 Cloud-Native Data Engineering · Oct – Dec 2026</text>
+<path d="M72,160 L998,160 L998,234 L202,234 L202,308 L1128,308" class="flow" fill="none"/>
+<rect x="32" y="112" width="340" height="96" rx="10" fill="#131d31" stroke="#e07a8a" stroke-width="1.6"/>
+<rect x="32" y="122" width="4" height="76" rx="2" fill="#e07a8a"/>
+<text x="50" y="141" class="num">01</text>
+<text x="80" y="141" style="font-size:18px;font-weight:600;fill:#e8eef5">Research question</text>
+<text x="50" y="166" class="lbl2">Do stocks that insiders sell</text>
+<text x="50" y="188" class="lbl2" style="fill:#7c8aa0">while funds buy do worse?</text>
 <line x1="374" y1="160.0" x2="426" y2="160.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="430" y="116" width="340" height="88" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
-<rect x="430" y="126" width="4" height="68" rx="2" fill="#3987e5"/>
-<text x="448" y="145" class="num">02</text>
-<text x="478" y="145" style="font-size:18px;font-weight:600;fill:#e8eef5">Financial data</text>
-<text x="448" y="170" class="lbl2">[TBD]</text>
+<rect x="430" y="112" width="340" height="96" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
+<rect x="430" y="122" width="4" height="76" rx="2" fill="#3987e5"/>
+<text x="448" y="141" class="num">02</text>
+<text x="478" y="141" style="font-size:18px;font-weight:600;fill:#e8eef5">Financial data</text>
+<text x="448" y="166" class="lbl2">SEC Form 4 and 13F filings, prices</text>
+<text x="448" y="188" class="lbl2" style="fill:#7c8aa0">31 quarters, 2018Q1–2025Q3</text>
 <line x1="772" y1="160.0" x2="824" y2="160.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="828" y="116" width="340" height="88" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
-<rect x="828" y="126" width="4" height="68" rx="2" fill="#3987e5"/>
-<text x="846" y="145" class="num">03</text>
-<text x="876" y="145" style="font-size:18px;font-weight:600;fill:#e8eef5">Data engineering</text>
-<text x="846" y="170" class="lbl2">[TBD]</text>
-<rect x="32" y="262" width="340" height="88" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
-<rect x="32" y="272" width="4" height="68" rx="2" fill="#199e70"/>
-<text x="50" y="291" class="num">04</text>
-<text x="80" y="291" style="font-size:18px;font-weight:600;fill:#e8eef5">Signal construction</text>
-<text x="50" y="316" class="lbl2">[TBD]</text>
-<line x1="374" y1="306.0" x2="426" y2="306.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="430" y="262" width="340" height="88" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
-<rect x="430" y="272" width="4" height="68" rx="2" fill="#199e70"/>
-<text x="448" y="291" class="num">05</text>
-<text x="478" y="291" style="font-size:18px;font-weight:600;fill:#e8eef5">Statistical validation</text>
-<text x="448" y="316" class="lbl2">[TBD]</text>
-<line x1="772" y1="306.0" x2="824" y2="306.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="828" y="262" width="340" height="88" rx="10" fill="#131d31" stroke="#c98500" stroke-width="1.6"/>
-<rect x="828" y="272" width="4" height="68" rx="2" fill="#c98500"/>
-<text x="846" y="291" class="num">06</text>
-<text x="876" y="291" style="font-size:18px;font-weight:600;fill:#e8eef5">Findings</text>
-<text x="846" y="316" class="lbl2">[TBD]</text>
-<path d="M998,206 L998,233 L202,233 L202,258" fill="none" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<text x="32" y="380" class="cap">Who did what</text>
-<rect x="32" y="392" width="368" height="104" rx="10" fill="#131d31" stroke="#d95926" stroke-width="1.6"/>
-<rect x="32" y="402" width="4" height="84" rx="2" fill="#d95926"/>
-<text x="50" y="421" style="font-size:18px;font-weight:600;fill:#e8eef5">My role: Project Lead / PM</text>
-<text x="50" y="446" class="lbl2">[TBD]</text>
-<rect x="416" y="392" width="368" height="104" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
-<rect x="416" y="402" width="4" height="84" rx="2" fill="#3987e5"/>
-<text x="434" y="421" style="font-size:18px;font-weight:600;fill:#e8eef5">My technical work</text>
-<text x="434" y="446" class="lbl2">[TBD]</text>
-<rect x="800" y="392" width="368" height="104" rx="10" fill="#131d31" stroke="#c98500" stroke-width="1.6"/>
-<rect x="800" y="402" width="4" height="84" rx="2" fill="#c98500"/>
-<text x="818" y="421" style="font-size:18px;font-weight:600;fill:#e8eef5">Team result</text>
-<text x="818" y="446" class="lbl2">[TBD]</text>
+<rect x="828" y="112" width="340" height="96" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
+<rect x="828" y="122" width="4" height="76" rx="2" fill="#3987e5"/>
+<text x="846" y="141" class="num">03</text>
+<text x="876" y="141" style="font-size:18px;font-weight:600;fill:#e8eef5">Data engineering</text>
+<text x="846" y="166" class="lbl2">47.9M fund holding rows in Snowflake</text>
+<text x="846" y="188" class="lbl2" style="fill:#7c8aa0">GCS, Cloud Run, Cloud SQL, Databricks</text>
+<rect x="32" y="260" width="340" height="96" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
+<rect x="32" y="270" width="4" height="76" rx="2" fill="#199e70"/>
+<text x="50" y="289" class="num">04</text>
+<text x="80" y="289" style="font-size:18px;font-weight:600;fill:#e8eef5">Signal construction</text>
+<text x="50" y="314" class="lbl2">Event date: quarter end + 45 days</text>
+<text x="50" y="336" class="lbl2" style="fill:#7c8aa0">2×2 cells: insiders sell × funds buy</text>
+<line x1="374" y1="308.0" x2="426" y2="308.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="430" y="260" width="340" height="96" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
+<rect x="430" y="270" width="4" height="76" rx="2" fill="#199e70"/>
+<text x="448" y="289" class="num">05</text>
+<text x="478" y="289" style="font-size:18px;font-weight:600;fill:#e8eef5">Statistical validation</text>
+<text x="448" y="314" class="lbl2">Clustered t test, block bootstrap</text>
+<text x="448" y="336" class="lbl2" style="fill:#7c8aa0">11 robustness variants</text>
+<line x1="772" y1="308.0" x2="824" y2="308.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="828" y="260" width="340" height="96" rx="10" fill="#131d31" stroke="#c98500" stroke-width="1.6"/>
+<rect x="828" y="270" width="4" height="76" rx="2" fill="#c98500"/>
+<text x="846" y="289" class="num">06</text>
+<text x="876" y="289" style="font-size:18px;font-weight:600;fill:#e8eef5">Findings</text>
+<text x="846" y="314" class="lbl2">+1.40 pp, p = 0.45, not significant</text>
+<text x="846" y="336" class="lbl2" style="fill:#7c8aa0">winsorized variant: +3.49 pp, p = 0.004</text>
+<path d="M998,210 L998,234 L202,234 L202,256" fill="none" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="32" y="386" class="cap">Who did what</text>
+<rect x="32" y="398" width="275" height="116" rx="10" fill="#131d31" stroke="#d95926" stroke-width="1.6"/>
+<rect x="32" y="408" width="4" height="96" rx="2" fill="#d95926"/>
+<text x="50" y="427" style="font-size:18px;font-weight:600;fill:#e8eef5">Project Lead / PM</text>
+<text x="50" y="452" class="lbl2">Direction and research design</text>
+<text x="50" y="473" class="lbl2">Reviewed 61 of 70 teammate PRs</text>
+<text x="50" y="494" class="lbl2">Merged 100 of the team's 111</text>
+<rect x="319" y="398" width="275" height="116" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
+<rect x="319" y="408" width="4" height="96" rx="2" fill="#3987e5"/>
+<text x="337" y="427" style="font-size:18px;font-weight:600;fill:#e8eef5">My technical work</text>
+<text x="337" y="452" class="lbl2">Signal spec, data model v1</text>
+<text x="337" y="473" class="lbl2">Backtest SQL, statistical tests</text>
+<text x="337" y="494" class="lbl2">Reconciliation, Cloud Run deploy</text>
+<rect x="606" y="398" width="275" height="116" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
+<rect x="606" y="408" width="4" height="96" rx="2" fill="#199e70"/>
+<text x="624" y="427" style="font-size:18px;font-weight:600;fill:#e8eef5">Teammates built</text>
+<text x="624" y="452" class="lbl2">Form 4 feed and Cloud SQL store</text>
+<text x="624" y="473" class="lbl2">Databricks 13F pipeline</text>
+<text x="624" y="494" class="lbl2">Star schema, app, MCP server</text>
+<rect x="893" y="398" width="275" height="116" rx="10" fill="#131d31" stroke="#c98500" stroke-width="1.6"/>
+<rect x="893" y="408" width="4" height="96" rx="2" fill="#c98500"/>
+<text x="911" y="427" style="font-size:18px;font-weight:600;fill:#e8eef5">AI assistance</text>
+<text x="911" y="452" class="lbl2">Claude Code on most commits</text>
+<text x="911" y="473" class="lbl2">Drafted 57 of my 97 reviews</text>
+<text x="911" y="494" class="lbl2">I made design and merge calls</text>
 </svg>

@@ -75,8 +75,8 @@ def fmt(v, kind="raw"):
 # --------------------------------------------------------------------------- content
 STATS = [
     # value, line 1, line 2, source caption, colour
-    (TBD, "company quarters in the final", "insider vs fund backtest", "Insiders Sell, Funds Buy", BLUE),
-    (TBD, "fund holdings records processed", "in the cloud data pipeline", "Insiders Sell, Funds Buy", BLUE),
+    ("112,475", "company quarters in the backtest", "universe, 2018Q1–2025Q3 (31 quarters)", "Insiders Sell, Funds Buy", BLUE),
+    ("47.9M", "fund holding rows in the warehouse,", "one per fund, security and quarter", "Insiders Sell, Funds Buy", BLUE),
     (TBD, "research trials run by the", "factor research harness", "Autonomous Factor Research Harness", AQUA),
     (TBD, "simulated experiments to check", "power and false positive rate", "Payment reminder experiment", GOLD),
     ("~120 s → <1 s", "recurring data queries after moving", "them off an agent loop", "Procurement Pilot", ORANGE),
@@ -84,20 +84,23 @@ STATS = [
 ]
 
 INSIDERS = {
+    # Sources: insiders-vs-funds repo at 73a6194 (README, docs/results, git blame, GitHub PR data), checked 2026-12-12.
     "title": "Insiders Sell, Funds Buy: Who Is Right?",
-    "sub": "Project Lead · team of four · ADSP 31011 Cloud-Native Data Engineering · Oct – Dec 2026",
-    "stages": [  # label, one detail line, colour
-        ("Research question", TBD, ROSE),
-        ("Financial data", TBD, BLUE),
-        ("Data engineering", TBD, BLUE),
-        ("Signal construction", TBD, AQUA),
-        ("Statistical validation", TBD, AQUA),
-        ("Findings", TBD, GOLD),
+    "sub": "Project Lead / PM · team of four · ADSP 31011 Cloud-Native Data Engineering · Oct – Dec 2026",
+    "stages": [  # label, main detail line, optional second line (muted), colour
+        ("Research question", "Do stocks that insiders sell", "while funds buy do worse?", ROSE),
+        ("Financial data", "SEC Form 4 and 13F filings, prices", "31 quarters, 2018Q1–2025Q3", BLUE),
+        ("Data engineering", "47.9M fund holding rows in Snowflake", "GCS, Cloud Run, Cloud SQL, Databricks", BLUE),
+        ("Signal construction", "Event date: quarter end + 45 days", "2×2 cells: insiders sell × funds buy", AQUA),
+        ("Statistical validation", "Clustered t test, block bootstrap", "11 robustness variants", AQUA),
+        ("Findings", "+1.40 pp, p = 0.45, not significant", "winsorized variant: +3.49 pp, p = 0.004", GOLD),
     ],
+    "strip_caption": "Who did what",
     "strip": [  # title, up to 3 lines, colour
-        ("My role: Project Lead / PM", [TBD], ORANGE),
-        ("My technical work", [TBD], BLUE),
-        ("Team result", [TBD], GOLD),
+        ("Project Lead / PM", ["Direction and research design", "Reviewed 61 of 70 teammate PRs", "Merged 100 of the team's 111"], ORANGE),
+        ("My technical work", ["Signal spec, data model v1", "Backtest SQL, statistical tests", "Reconciliation, Cloud Run deploy"], BLUE),
+        ("Teammates built", ["Form 4 feed and Cloud SQL store", "Databricks 13F pipeline", "Star schema, app, MCP server"], AQUA),
+        ("AI assistance", ["Claude Code on most commits", "Drafted 57 of my 97 reviews", "I made design and merge calls"], GOLD),
     ],
 }
 
@@ -223,7 +226,7 @@ def banner():
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
 <title id="t">Zijie (Frank) Guo, data systems for investment research and risk</title>
-<desc id="d">Banner: Zijie (Frank) Guo. Data systems for investment research and risk. MS in Applied Data Science at the University of Chicago, 2028. Dongxing Securities, Financial Street Securities, George Washington University, CFA Level I.</desc>
+<desc id="d">Banner: Zijie (Frank) Guo. Data systems for investment research and risk. MS in Applied Data Science at the University of Chicago, 2028. George Washington University, CFA Level I, Dongxing Securities, Financial Street Securities.</desc>
 <style>
 text{{font-family:{SANS}}}
 .pulse{{stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:60 1400;stroke-dashoffset:1460;animation:flow linear infinite;opacity:.75}}
@@ -258,7 +261,7 @@ text{{font-family:{SANS}}}
 <text x="1530" y="74" text-anchor="end" style="font-family:{SERIF};font-size:21px;letter-spacing:2.2px;fill:#f3f5f8">THE UNIVERSITY OF</text>
 <text x="1530" y="128" text-anchor="end" style="font-family:{SERIF};font-size:54px;letter-spacing:1.5px;fill:#f3f5f8">CHICAGO</text>
 <line x1="1262" y1="146" x2="1530" y2="146" stroke="#f3f5f8" stroke-opacity=".7"/>
-<text x="1530" y="176" text-anchor="end" style="font-size:20px;font-weight:700;letter-spacing:1.2px;fill:#f3f5f8">MS–APPLIED DATA SCIENCE</text>
+<text x="1530" y="176" text-anchor="end" style="font-size:20px;font-weight:700;letter-spacing:1.2px;fill:#f3f5f8">MS IN APPLIED DATA SCIENCE</text>
 </g>
 
 <g class="fade" style="animation-delay:.2s">
@@ -268,7 +271,7 @@ text{{font-family:{SANS}}}
 </g>
 <line x1="84" y1="408" x2="1520" y2="408" stroke="url(#rule)" stroke-width="1.6"/>
 <path class="spark" d="M1490,388 q4,16 20,20 q-16,4 -20,20 q-4,-16 -20,-20 q16,-4 20,-20z" fill="#d8dee8" fill-opacity=".55"/>
-<text x="84" y="452" class="fade" style="animation-delay:.45s;font-size:20px;letter-spacing:2.4px;fill:#c5d0dc">DONGXING SECURITIES  |  FINANCIAL STREET SECURITIES  |  GEORGE WASHINGTON UNIVERSITY  |  CFA LEVEL I</text>
+<text x="84" y="452" class="fade" style="animation-delay:.45s;font-size:20px;letter-spacing:2.4px;fill:#c5d0dc">GEORGE WASHINGTON UNIVERSITY  |  CFA LEVEL I  |  DONGXING SECURITIES  |  FINANCIAL STREET SECURITIES</text>
 </svg>"""
     write("banner.svg", svg)
 
@@ -300,34 +303,39 @@ def stats(tiles=STATS):
 
 # --------------------------------------------------------------------------- insiders
 def insiders(c=INSIDERS):
-    W, H = CANVAS_W, 520
-    bw, bh, gap, x0 = 340, 88, 58, 32
-    ys = (116, 262)
+    W, H = CANVAS_W, 540
+    bw, bh, gap, x0 = 340, 96, 58, 32
+    ys = (112, 260)
     xs = [x0 + i * (bw + gap) for i in range(3)]
     # flow path: along row 1, down and back to the start of row 2, along row 2
     y1, y2 = ys[0] + bh / 2, ys[1] + bh / 2
     mid = ys[0] + bh + (ys[1] - ys[0] - bh) / 2
     path = (f"M{xs[0]+40},{y1:.0f} L{xs[2]+bw/2:.0f},{y1:.0f} L{xs[2]+bw/2:.0f},{mid:.0f} "
             f"L{xs[0]+bw/2:.0f},{mid:.0f} L{xs[0]+bw/2:.0f},{y2:.0f} L{xs[2]+bw-40},{y2:.0f}")
-    stage_desc = "; ".join(f"{i+1}. {a}: {b}" for i, (a, b, _) in enumerate(c["stages"]))
-    o = [card_open(H, c["title"], f"Research workflow in six stages. {stage_desc}.", flow_css(2400, 7))]
+    stage_desc = "; ".join(f"{i+1}. {a}: {b}" + (f", {b2}" if b2 else "") for i, (a, b, b2, _) in enumerate(c["stages"]))
+    strip_desc = "; ".join(f"{t}: " + ", ".join(lines) for t, lines, _ in c["strip"])
+    o = [card_open(H, c["title"], f"Research workflow in six stages. {stage_desc}. Who did what: {strip_desc}.",
+                   flow_css(2400, 7))]
     o.append(header(c["title"], c["sub"]))
     o.append(f'<path d="{path}" class="flow" fill="none"/>')
-    for i, (label, detail, col) in enumerate(c["stages"]):
+    for i, (label, detail, detail2, col) in enumerate(c["stages"]):
         r, k = divmod(i, 3)
         x, y = xs[k], ys[r]
         o.append(box(x, y, bw, bh, label, [detail], col, num=f"{i+1:02d}"))
+        if detail2:
+            o.append(f'<text x="{x+18}" y="{y+76}" class="lbl2" style="fill:{MUTED}">{esc(detail2)}</text>')
         if k < 2:
             o.append(arrow(x + bw + 2, y + bh / 2, x + bw + gap - 4, y + bh / 2))
     # connector from the end of row 1 to the start of row 2
     o.append(f'<path d="M{xs[2]+bw/2:.0f},{ys[0]+bh+2} L{xs[2]+bw/2:.0f},{mid:.0f} L{xs[0]+bw/2:.0f},{mid:.0f} '
              f'L{xs[0]+bw/2:.0f},{ys[1]-4}" fill="none" stroke="{TEXT2}" stroke-width="1.6" marker-end="url(#arr)"/>')
     # bottom strip: who did what
-    sy, sh = 392, 104
-    o.append(f'<text x="32" y="{sy-12}" class="cap">Who did what</text>')
-    sw = (W - 64 - 2 * 16) / 3
+    n = len(c["strip"])
+    sy, sh, sg = 398, 116, 12
+    o.append(f'<text x="32" y="{sy-12}" class="cap">{esc(c["strip_caption"])}</text>')
+    sw = (W - 64 - (n - 1) * sg) / n
     for i, (t, lines, col) in enumerate(c["strip"]):
-        o.append(box(round(32 + i * (sw + 16)), sy, round(sw), sh, t, lines[:2], col))
+        o.append(box(round(32 + i * (sw + sg)), sy, round(sw), sh, t, lines[:3], col))
     o.append("</svg>")
     write("insiders.svg", "\n".join(o))
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500" role="img" aria-labelledby="t d">
 <title id="t">Zijie (Frank) Guo, data systems for investment research and risk</title>
-<desc id="d">Banner: Zijie (Frank) Guo. Data systems for investment research and risk. MS in Applied Data Science at the University of Chicago, 2028. Dongxing Securities, Financial Street Securities, George Washington University, CFA Level I.</desc>
+<desc id="d">Banner: Zijie (Frank) Guo. Data systems for investment research and risk. MS in Applied Data Science at the University of Chicago, 2028. George Washington University, CFA Level I, Dongxing Securities, Financial Street Securities.</desc>
 <style>
 text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
 .pulse{stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:60 1400;stroke-dashoffset:1460;animation:flow linear infinite;opacity:.75}
@@ -35,7 +35,7 @@ text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Ar
 <text x="1530" y="74" text-anchor="end" style="font-family:Georgia,'Times New Roman',Times,serif;font-size:21px;letter-spacing:2.2px;fill:#f3f5f8">THE UNIVERSITY OF</text>
 <text x="1530" y="128" text-anchor="end" style="font-family:Georgia,'Times New Roman',Times,serif;font-size:54px;letter-spacing:1.5px;fill:#f3f5f8">CHICAGO</text>
 <line x1="1262" y1="146" x2="1530" y2="146" stroke="#f3f5f8" stroke-opacity=".7"/>
-<text x="1530" y="176" text-anchor="end" style="font-size:20px;font-weight:700;letter-spacing:1.2px;fill:#f3f5f8">MS–APPLIED DATA SCIENCE</text>
+<text x="1530" y="176" text-anchor="end" style="font-size:20px;font-weight:700;letter-spacing:1.2px;fill:#f3f5f8">MS IN APPLIED DATA SCIENCE</text>
 </g>
 
 <g class="fade" style="animation-delay:.2s">
@@ -45,5 +45,5 @@ text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Ar
 </g>
 <line x1="84" y1="408" x2="1520" y2="408" stroke="url(#rule)" stroke-width="1.6"/>
 <path class="spark" d="M1490,388 q4,16 20,20 q-16,4 -20,20 q-4,-16 -20,-20 q16,-4 20,-20z" fill="#d8dee8" fill-opacity=".55"/>
-<text x="84" y="452" class="fade" style="animation-delay:.45s;font-size:20px;letter-spacing:2.4px;fill:#c5d0dc">DONGXING SECURITIES  |  FINANCIAL STREET SECURITIES  |  GEORGE WASHINGTON UNIVERSITY  |  CFA LEVEL I</text>
+<text x="84" y="452" class="fade" style="animation-delay:.45s;font-size:20px;letter-spacing:2.4px;fill:#c5d0dc">GEORGE WASHINGTON UNIVERSITY  |  CFA LEVEL I  |  DONGXING SECURITIES  |  FINANCIAL STREET SECURITIES</text>
 </svg>
