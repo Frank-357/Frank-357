@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="596" viewBox="0 0 1200 596" role="img" aria-labelledby="t d">
+<title id="t">Can payment reminders reduce credit card delinquency?</title>
+<desc id="d">Simulated A/B experiment. [TBD] simulated cardholders randomized to control (no reminder, on time payment [TBD]) or treatment (reminder, [TBD]). Minimum detectable effect [TBD], alpha [TBD], target power [TBD], [TBD] per group. Across [TBD] simulated experiments: empirical power [TBD]; false positive rate [TBD]; two sided CI coverage [TBD]; one sided bound coverage [TBD]. All data are simulated.</desc>
+<style>
+text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
+.h{font-size:26px;font-weight:600;fill:#e8eef5}
+.sub{font-size:16px;fill:#7c8aa0;letter-spacing:.3px}
+.lbl{font-size:16px;fill:#e8eef5}
+.lbl2{font-size:15px;fill:#aab6c8}
+.cap{font-size:13px;fill:#7c8aa0;letter-spacing:1.4px;text-transform:uppercase}
+.num{font-size:13px;font-weight:700;fill:#7c8aa0;letter-spacing:1px}
+.mono{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;fill:#aab6c8}
+.flow{stroke:#e07a8a;stroke-width:3;stroke-linecap:round;stroke-dasharray:14 700;animation:run 4s linear infinite}@keyframes run{from{stroke-dashoffset:714}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.flow{display:none}}
+</style>
+<defs>
+<linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0c1322"/><stop offset=".7" stop-color="#0f1626"/><stop offset="1" stop-color="#1c1020"/>
+</linearGradient>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#aab6c8"/></marker>
+<clipPath id="cardclip"><rect x="1" y="1" width="1198" height="594" rx="18"/></clipPath>
+</defs>
+<rect x="1" y="1" width="1198" height="594" rx="18" fill="url(#cardbg)"/>
+<rect x="0" y="0" width="1200" height="5" fill="#800000" clip-path="url(#cardclip)"/>
+<rect x="1" y="1" width="1198" height="594" rx="18" fill="none" stroke="#24304a" stroke-width="1.5"/>
+
+<text x="32" y="52" class="h">Can payment reminders reduce credit card delinquency?</text>
+<text x="32" y="80" class="sub">Simulated A/B experiment · ADSP 31014 Statistical Models for Data Science · Dec 2026 · all data simulated</text>
+<text x="32" y="118" class="cap">Experimental design</text>
+<path d="M120,198 L440,198" class="flow" fill="none"/>
+<rect x="32" y="134" width="196" height="128" rx="10" fill="#131d31" stroke="#aab6c8" stroke-width="1.6"/>
+<rect x="32" y="144" width="4" height="108" rx="2" fill="#aab6c8"/>
+<text x="50" y="163" style="font-size:18px;font-weight:600;fill:#e8eef5">Cardholders</text>
+<text x="50" y="188" class="lbl2">simulated</text>
+<text x="50" y="209" class="lbl2">N = [TBD]</text>
+<line x1="230" y1="198" x2="266" y2="198" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="268" y="150" width="150" height="96" rx="10" fill="#131d31" stroke="#e07a8a" stroke-width="1.6"/>
+<rect x="268" y="160" width="4" height="76" rx="2" fill="#e07a8a"/>
+<text x="286" y="179" style="font-size:18px;font-weight:600;fill:#e8eef5">Randomize</text>
+<text x="286" y="204" class="lbl2">50 / 50</text>
+<line x1="420" y1="188" x2="462" y2="164" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="420" y1="208" x2="462" y2="234" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="464" y="130" width="256" height="66" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
+<rect x="464" y="140" width="4" height="46" rx="2" fill="#3987e5"/>
+<text x="482" y="159" style="font-size:18px;font-weight:600;fill:#e8eef5">Control: no reminder</text>
+<text x="482" y="184" class="lbl2">on time payment [TBD]</text>
+<rect x="464" y="202" width="256" height="66" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
+<rect x="464" y="212" width="4" height="46" rx="2" fill="#199e70"/>
+<text x="482" y="231" style="font-size:18px;font-weight:600;fill:#e8eef5">Treatment: reminder</text>
+<text x="482" y="256" class="lbl2">on time payment [TBD]</text>
+<text x="752" y="118" class="cap">Sample size and power</text>
+<rect x="752" y="130" width="416" height="138" rx="10" fill="#131d31" stroke="#c98500" stroke-width="1.6"/>
+<rect x="752" y="140" width="4" height="118" rx="2" fill="#c98500"/>
+<text x="770" y="160" class="lbl2">MDE [TBD] · α = [TBD] </text>
+<text x="770" y="182" class="lbl2">target power [TBD]</text>
+<text x="770" y="222" style="font-size:30px;font-weight:600;fill:#e8eef5">n = [TBD]</text>
+<text x="770" y="246" class="lbl2">per group · [TBD] total</text>
+<line x1="988" y1="240" x2="1152" y2="240" stroke="#24304a"/>
+<line x1="988" y1="148" x2="988" y2="240" stroke="#24304a"/>
+<text x="1070" y="199" text-anchor="middle" class="lbl2">power curve [TBD]</text>
+<text x="1070" y="258" text-anchor="middle" class="cap" style="font-size:11px">power vs n per group</text>
+<text x="32" y="298" class="cap">Analysis of each simulated experiment</text>
+<rect x="32" y="310" width="368" height="84" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
+<rect x="32" y="320" width="4" height="64" rx="2" fill="#3987e5"/>
+<text x="50" y="339" style="font-size:18px;font-weight:600;fill:#e8eef5">Frequentist test</text>
+<text x="50" y="364" class="lbl2">[TBD]</text>
+<rect x="416" y="310" width="368" height="84" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
+<rect x="416" y="320" width="4" height="64" rx="2" fill="#199e70"/>
+<text x="434" y="339" style="font-size:18px;font-weight:600;fill:#e8eef5">Bayesian model</text>
+<text x="434" y="364" class="lbl2">[TBD]</text>
+<rect x="800" y="310" width="368" height="84" rx="10" fill="#131d31" stroke="#d95926" stroke-width="1.6"/>
+<rect x="800" y="320" width="4" height="64" rx="2" fill="#d95926"/>
+<text x="818" y="339" style="font-size:18px;font-weight:600;fill:#e8eef5">Business decision</text>
+<text x="818" y="364" class="lbl2">[TBD]</text>
+<text x="32" y="430" class="cap">Across [TBD] simulated experiments</text>
+<rect x="32" y="442" width="272" height="106" rx="12" fill="#131d31" stroke="#24304a"/>
+<rect x="32" y="458" width="4" height="74" rx="2" fill="#c98500"/>
+<text x="52" y="486" style="font-size:30px;font-weight:600;fill:#e8eef5">[TBD]</text>
+<text x="52" y="512" class="lbl2">empirical power</text>
+<text x="52" y="533" class="lbl2" style="fill:#7c8aa0">[TBD]</text>
+<rect x="320" y="442" width="272" height="106" rx="12" fill="#131d31" stroke="#24304a"/>
+<rect x="320" y="458" width="4" height="74" rx="2" fill="#d95926"/>
+<text x="340" y="486" style="font-size:30px;font-weight:600;fill:#e8eef5">[TBD]</text>
+<text x="340" y="512" class="lbl2">false positive rate</text>
+<text x="340" y="533" class="lbl2" style="fill:#7c8aa0">[TBD]</text>
+<rect x="608" y="442" width="272" height="106" rx="12" fill="#131d31" stroke="#24304a"/>
+<rect x="608" y="458" width="4" height="74" rx="2" fill="#3987e5"/>
+<text x="628" y="486" style="font-size:30px;font-weight:600;fill:#e8eef5">[TBD]</text>
+<text x="628" y="512" class="lbl2">two sided CI coverage</text>
+<text x="628" y="533" class="lbl2" style="fill:#7c8aa0">[TBD]</text>
+<rect x="896" y="442" width="272" height="106" rx="12" fill="#131d31" stroke="#24304a"/>
+<rect x="896" y="458" width="4" height="74" rx="2" fill="#199e70"/>
+<text x="916" y="486" style="font-size:30px;font-weight:600;fill:#e8eef5">[TBD]</text>
+<text x="916" y="512" class="lbl2">one sided bound coverage</text>
+<text x="916" y="533" class="lbl2" style="fill:#7c8aa0">[TBD]</text>
+<text x="32" y="576" class="lbl2" style="font-size:13px;fill:#7c8aa0">All data are simulated. Rates and coverage come from repeated simulation, not from a real bank experiment.</text>
+</svg>

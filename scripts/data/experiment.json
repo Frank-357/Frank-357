@@ -1,0 +1,27 @@
+{
+  "design": {
+    "control_rate": null,
+    "treatment_rate": null,
+    "mde_pp": null,
+    "alpha": null,
+    "sided": null,
+    "power_target": null,
+    "n_per_group": null,
+    "n_total": null
+  },
+  "analysis": {
+    "frequentist": null,
+    "bayesian": null,
+    "decision": null
+  },
+  "simulation": {
+    "runs": null
+  },
+  "results": [
+    {"value": null, "label": "empirical power", "note": null},
+    {"value": null, "label": "false positive rate", "note": null},
+    {"value": null, "label": "two sided CI coverage", "note": null},
+    {"value": null, "label": "one sided bound coverage", "note": null}
+  ],
+  "power_curve": []
+}

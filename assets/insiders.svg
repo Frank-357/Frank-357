@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+<title id="t">Insiders Sell, Funds Buy: Who Is Right?</title>
+<desc id="d">Research workflow in six stages. 1. Research question: [TBD]; 2. Financial data: [TBD]; 3. Data engineering: [TBD]; 4. Signal construction: [TBD]; 5. Statistical validation: [TBD]; 6. Findings: [TBD].</desc>
+<style>
+text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
+.h{font-size:26px;font-weight:600;fill:#e8eef5}
+.sub{font-size:16px;fill:#7c8aa0;letter-spacing:.3px}
+.lbl{font-size:16px;fill:#e8eef5}
+.lbl2{font-size:15px;fill:#aab6c8}
+.cap{font-size:13px;fill:#7c8aa0;letter-spacing:1.4px;text-transform:uppercase}
+.num{font-size:13px;font-weight:700;fill:#7c8aa0;letter-spacing:1px}
+.mono{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;fill:#aab6c8}
+.flow{stroke:#e07a8a;stroke-width:3;stroke-linecap:round;stroke-dasharray:14 2400;animation:run 7s linear infinite}@keyframes run{from{stroke-dashoffset:2414}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+@media (prefers-reduced-motion: reduce){.flow{display:none}}
+</style>
+<defs>
+<linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#0c1322"/><stop offset=".7" stop-color="#0f1626"/><stop offset="1" stop-color="#1c1020"/>
+</linearGradient>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#aab6c8"/></marker>
+<clipPath id="cardclip"><rect x="1" y="1" width="1198" height="518" rx="18"/></clipPath>
+</defs>
+<rect x="1" y="1" width="1198" height="518" rx="18" fill="url(#cardbg)"/>
+<rect x="0" y="0" width="1200" height="5" fill="#800000" clip-path="url(#cardclip)"/>
+<rect x="1" y="1" width="1198" height="518" rx="18" fill="none" stroke="#24304a" stroke-width="1.5"/>
+
+<text x="32" y="52" class="h">Insiders Sell, Funds Buy: Who Is Right?</text>
+<text x="32" y="80" class="sub">Project Lead · team of four · ADSP 31011 Cloud-Native Data Engineering · Oct – Dec 2026</text>
+<path d="M72,160 L998,160 L998,233 L202,233 L202,306 L1128,306" class="flow" fill="none"/>
+<rect x="32" y="116" width="340" height="88" rx="10" fill="#131d31" stroke="#e07a8a" stroke-width="1.6"/>
+<rect x="32" y="126" width="4" height="68" rx="2" fill="#e07a8a"/>
+<text x="50" y="145" class="num">01</text>
+<text x="80" y="145" style="font-size:18px;font-weight:600;fill:#e8eef5">Research question</text>
+<text x="50" y="170" class="lbl2">[TBD]</text>
+<line x1="374" y1="160.0" x2="426" y2="160.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="430" y="116" width="340" height="88" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
+<rect x="430" y="126" width="4" height="68" rx="2" fill="#3987e5"/>
+<text x="448" y="145" class="num">02</text>
+<text x="478" y="145" style="font-size:18px;font-weight:600;fill:#e8eef5">Financial data</text>
+<text x="448" y="170" class="lbl2">[TBD]</text>
+<line x1="772" y1="160.0" x2="824" y2="160.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="828" y="116" width="340" height="88" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
+<rect x="828" y="126" width="4" height="68" rx="2" fill="#3987e5"/>
+<text x="846" y="145" class="num">03</text>
+<text x="876" y="145" style="font-size:18px;font-weight:600;fill:#e8eef5">Data engineering</text>
+<text x="846" y="170" class="lbl2">[TBD]</text>
+<rect x="32" y="262" width="340" height="88" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
+<rect x="32" y="272" width="4" height="68" rx="2" fill="#199e70"/>
+<text x="50" y="291" class="num">04</text>
+<text x="80" y="291" style="font-size:18px;font-weight:600;fill:#e8eef5">Signal construction</text>
+<text x="50" y="316" class="lbl2">[TBD]</text>
+<line x1="374" y1="306.0" x2="426" y2="306.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="430" y="262" width="340" height="88" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
+<rect x="430" y="272" width="4" height="68" rx="2" fill="#199e70"/>
+<text x="448" y="291" class="num">05</text>
+<text x="478" y="291" style="font-size:18px;font-weight:600;fill:#e8eef5">Statistical validation</text>
+<text x="448" y="316" class="lbl2">[TBD]</text>
+<line x1="772" y1="306.0" x2="824" y2="306.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="828" y="262" width="340" height="88" rx="10" fill="#131d31" stroke="#c98500" stroke-width="1.6"/>
+<rect x="828" y="272" width="4" height="68" rx="2" fill="#c98500"/>
+<text x="846" y="291" class="num">06</text>
+<text x="876" y="291" style="font-size:18px;font-weight:600;fill:#e8eef5">Findings</text>
+<text x="846" y="316" class="lbl2">[TBD]</text>
+<path d="M998,206 L998,233 L202,233 L202,258" fill="none" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="32" y="380" class="cap">Who did what</text>
+<rect x="32" y="392" width="368" height="104" rx="10" fill="#131d31" stroke="#d95926" stroke-width="1.6"/>
+<rect x="32" y="402" width="4" height="84" rx="2" fill="#d95926"/>
+<text x="50" y="421" style="font-size:18px;font-weight:600;fill:#e8eef5">My role: Project Lead / PM</text>
+<text x="50" y="446" class="lbl2">[TBD]</text>
+<rect x="416" y="392" width="368" height="104" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
+<rect x="416" y="402" width="4" height="84" rx="2" fill="#3987e5"/>
+<text x="434" y="421" style="font-size:18px;font-weight:600;fill:#e8eef5">My technical work</text>
+<text x="434" y="446" class="lbl2">[TBD]</text>
+<rect x="800" y="392" width="368" height="104" rx="10" fill="#131d31" stroke="#c98500" stroke-width="1.6"/>
+<rect x="800" y="402" width="4" height="84" rx="2" fill="#c98500"/>
+<text x="818" y="421" style="font-size:18px;font-weight:600;fill:#e8eef5">Team result</text>
+<text x="818" y="446" class="lbl2">[TBD]</text>
+</svg>
