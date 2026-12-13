@@ -77,7 +77,7 @@ def fmt(v, kind="raw"):
 # experiment results in scripts/data/experiment.json; procurement team repo commits), checked 2026-12-12.
 INSIDERS = {
     "stages": [  # label, main line, second line (muted), colour
-        ("Research question", "Among stocks funds were buying,", "do insider sales predict worse?", ROSE),
+        ("Research question", "Among stocks funds were buying,", "do insider sales predict worse returns?", ROSE),
         ("Financial data", "SEC Form 4 and 13F filings, prices", "31 quarters, 2018Q1–2025Q3", BLUE),
         ("Data engineering", "47.9M fund holding rows in Snowflake", "GCS, Cloud Run, Cloud SQL, Databricks", BLUE),
         ("Signal construction", "Event date: quarter end + 45 days", "2×2 cells: insiders sell × funds buy", BLUE),
@@ -100,8 +100,8 @@ HARNESS = {
         ("Agent trials", ["Trial counter reached 4,622;", "about 2,850 trials have records,", "across 19 factor families"], BLUE),
         ("Audit", ["A documented holdout rule was never", "enforced in code. Enforcing it removed",
                    "197 of 670 archived factors (29%);", "it is now a schema check."], AQUA),
-        ("Attribution", ["Best backtest's headline ratio came", "mostly from cash and market exposure,",
-                         "not stock selection. No significant", "alpha: now a research platform."], GOLD),
+        ("Attribution", ["Headline return to volatility ratio came", "mostly from cash, market and style",
+                         "exposure, not stock selection;", "no significant alpha."], GOLD),
     ],
     "footnote": "A later review found the 2023 holdout was reused during the search, so results are exploratory.",
 }
@@ -217,7 +217,8 @@ text{{font-family:{SANS}}}
 <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0">
 <stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#fff" stop-opacity="1"/>
 </linearGradient>
-<mask id="fiberMask"><rect width="{W}" height="{H}" fill="url(#fadeL)"/></mask>
+<filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+<mask id="fiberMask"><rect width="{W}" height="{H}" fill="url(#fadeL)"/><g filter="url(#soft)" fill="#000"><rect x="40" y="170" width="1240" height="220"/><rect x="40" y="420" width="1420" height="50"/></g></mask>
 <linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="84" y1="0" x2="1520" y2="0"><stop offset="0" stop-color="#c9d6e6" stop-opacity=".55"/><stop offset="1" stop-color="#c9d6e6" stop-opacity=".15"/></linearGradient>
 </defs>
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
@@ -228,7 +229,7 @@ text{{font-family:{SANS}}}
 <g>
 <text x="80" y="262" style="font-size:94px;font-weight:300;letter-spacing:3px;fill:#e4f1f4">ZIJIE (FRANK) GUO</text>
 <text x="84" y="322" style="font-size:29px;font-weight:400;letter-spacing:3.2px;fill:#d7e2ea">DATA SYSTEMS FOR INVESTMENT RESEARCH AND RISK</text>
-<text x="84" y="364" style="font-size:29px;font-weight:400;letter-spacing:3.2px;fill:#d7e2ea">MS IN APPLIED DATA SCIENCE  ·  UNIVERSITY OF CHICAGO  ·  EXPECTED 2028</text>
+<text x="84" y="364" style="font-size:24px;font-weight:400;letter-spacing:2.6px;fill:#d7e2ea">MS IN APPLIED DATA SCIENCE  ·  UNIVERSITY OF CHICAGO  ·  EXPECTED 2028</text>
 </g>
 <line x1="84" y1="408" x2="1520" y2="408" stroke="url(#rule)" stroke-width="1.6"/>
 <path class="spark" d="M1490,388 q4,16 20,20 q-16,4 -20,20 q-4,-16 -20,-20 q16,-4 20,-20z" fill="#d8dee8" fill-opacity=".55"/>
@@ -274,7 +275,7 @@ def harness(h=HARNESS):
     find_desc = " ".join(f"{t}: " + " ".join(lines).rstrip(".") + "." for t, lines, _ in finds)
     o = [card_open(H, "Autonomous Factor Research Harness: loop and audit findings",
                    f"An LLM agent proposes factor expressions; an evaluation module the agent was not allowed to edit scores "
-                   f"each candidate in order: {gate_desc}; candidates that pass go to the factor archive, and results feed the "
+                   f"each candidate in order: {gate_desc}; kept candidates go to the factor archive, and results feed the "
                    f"next proposal. {find_desc} {h['footnote']}")]
     o.append(box(32, 40, 180, 104, "LLM agent", ["proposes factor", "expressions"], ROSE))
     o.append(f'<rect x="236" y="22" width="756" height="140" rx="14" fill="none" stroke="{TEXT2}" stroke-opacity=".5" stroke-dasharray="6 6"/>')
@@ -286,7 +287,7 @@ def harness(h=HARNESS):
             o.append(arrow(gx + gw + 1, 100, gx + gw + gg - 3, 100))
         gx += gw + gg
     o.append(arrow(213, 92, 252, 92))
-    o.append(box(1016, 40, 152, 104, "Archive", ["passed all", "gates"], GOLD))
+    o.append(box(1016, 40, 152, 104, "Archive", ["kept factors"], GOLD))
     o.append(arrow(976, 92, 1014, 92))
     o.append(f'<path d="M1092,146 C1092,214 122,214 122,148" fill="none" stroke="{TEXT2}" stroke-width="1.4" stroke-dasharray="5 6" marker-end="url(#arr)"/>')
     o.append(f'<text x="607" y="226" text-anchor="middle" class="lbl2">results feed the next proposal</text>')
@@ -339,8 +340,8 @@ def experiment(e=None):
             + f". Across {runs} simulated experiments: " + "; ".join(f"{lab} {v} ({note})" for v, lab, note in tiles) + ".")
     W, H = CANVAS_W, 616
     o = [card_open(H, "Payment reminder experiment (simulated data)", desc)]
-    o.append(f'<rect x="1010" y="18" width="158" height="30" rx="15" fill="none" stroke="{GOLD}" stroke-width="1.6"/>'
-             f'<text x="1089" y="38" text-anchor="middle" style="font-size:15px;font-weight:700;letter-spacing:1.4px;fill:{GOLD}">SIMULATED DATA</text>')
+    o.append(f'<rect x="988" y="18" width="180" height="30" rx="15" fill="none" stroke="{GOLD}" stroke-width="1.6"/>'
+             f'<text x="1078" y="38" text-anchor="middle" style="font-size:15px;font-weight:700;letter-spacing:1.4px;fill:{GOLD}">SIMULATED DATA</text>')
     # design
     o.append('<text x="32" y="42" class="cap">Experimental design</text>')
     o.append(box(32, 76, 170, 96, "Cardholders", [f"N = {n_tot}"], ROSE))
@@ -385,12 +386,12 @@ def experiment(e=None):
 # --------------------------------------------------------------------------- procurement
 def procurement():
     W, H = CANVAS_W, 448
-    tools = ["Demand forecasting", "Bill of materials", "Inventory triggers", "Supplier risk scoring", "Executive summary"]
+    tools = ["Demand forecasting", "Bill of materials", "Inventory triggers", "Supplier risk scoring"]
     o = [card_open(H, "Procurement Pilot architecture",
                    "Hybrid LangGraph system: plan review before any agent runs; a router sends intent and task planning to an LLM "
                    "and the steps that drive decisions to deterministic parsers; both call the modules built by teammates ("
                    + ", ".join(tools) + "); results go to a Streamlit decision workflow where a person approves, modifies or "
-                   "discards each optimization result. Execution traces record agent choice, parameters, outputs and latency in "
+                   "discards each optimization result, and approved runs feed an executive summary built with a teammate. Execution traces record agent choice, parameters, outputs and latency in "
                    "session history. Recurring data queries moved out of the agent loop into prebuilt SQL went from about 120 s "
                    "to under 1 s in a developer timing.")]
     o.append(box(32, 106, 170, 84, "User request", ["planning question"], ROSE))
@@ -406,7 +407,7 @@ def procurement():
         yy = 62 + i * 40
         o.append(f'<rect x="792" y="{yy}" width="192" height="32" rx="8" fill="{PANEL}" stroke="{BORDER}" stroke-width="1.4"/>')
         o.append(f'<text x="806" y="{yy+21}" class="lbl">{esc(t)}</text>')
-    top, bot = 62, 62 + 4 * 40 + 32
+    top, bot = 62, 62 + 3 * 40 + 32
     midy = (top + bot) // 2
     o.append(f'<path d="M788,{top} L780,{top} L780,{bot} L788,{bot}" fill="none" stroke="{TEXT2}" stroke-width="1.6"/>')
     o.append(f'<path d="M988,{top} L996,{top} L996,{bot} L988,{bot}" fill="none" stroke="{TEXT2}" stroke-width="1.6"/>')
@@ -418,6 +419,10 @@ def procurement():
         o.append(f'<rect x="1016" y="{yy}" width="152" height="24" rx="12" fill="none" stroke="{ORANGE}" stroke-width="1.4"/>')
         o.append(f'<text x="1092" y="{yy+17}" text-anchor="middle" class="lbl2">{t}</text>')
     o.append('<text x="1092" y="314" text-anchor="middle" class="cap">human review</text>')
+    o.append(f'<rect x="792" y="238" width="192" height="32" rx="8" fill="{PANEL}" stroke="{BORDER}" stroke-width="1.4"/>')
+    o.append('<text x="806" y="259" class="lbl">Executive summary</text>')
+    o.append('<text x="792" y="296" class="cap">with a teammate</text>')
+    o.append(f'<path d="M1014,216 L1002,216 L1002,254 L990,254" fill="none" stroke="{TEXT2}" stroke-width="1.4" marker-end="url(#arr)"/>')
     o.append(f'<rect x="32" y="340" width="700" height="84" rx="10" fill="{PANEL}" stroke="{BORDER}" stroke-width="1.4"/>')
     o.append('<text x="52" y="370" class="cap">Execution traces</text>')
     o.append('<text x="52" y="402" class="lbl">agent choice · parameters · outputs · latency, kept in session history</text>')

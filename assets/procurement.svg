@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="448" viewBox="0 0 1200 448" role="img" aria-labelledby="t d">
 <title id="t">Procurement Pilot architecture</title>
-<desc id="d">Hybrid LangGraph system: plan review before any agent runs; a router sends intent and task planning to an LLM and the steps that drive decisions to deterministic parsers; both call the modules built by teammates (Demand forecasting, Bill of materials, Inventory triggers, Supplier risk scoring, Executive summary); results go to a Streamlit decision workflow where a person approves, modifies or discards each optimization result. Execution traces record agent choice, parameters, outputs and latency in session history. Recurring data queries moved out of the agent loop into prebuilt SQL went from about 120 s to under 1 s in a developer timing.</desc>
+<desc id="d">Hybrid LangGraph system: plan review before any agent runs; a router sends intent and task planning to an LLM and the steps that drive decisions to deterministic parsers; both call the modules built by teammates (Demand forecasting, Bill of materials, Inventory triggers, Supplier risk scoring); results go to a Streamlit decision workflow where a person approves, modifies or discards each optimization result, and approved runs feed an executive summary built with a teammate. Execution traces record agent choice, parameters, outputs and latency in session history. Recurring data queries moved out of the agent loop into prebuilt SQL went from about 120 s to under 1 s in a developer timing.</desc>
 <style>
 text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
 .lbl{font-size:15px;fill:#e8eef5}
@@ -51,16 +51,14 @@ text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Ar
 <text x="806" y="163" class="lbl">Inventory triggers</text>
 <rect x="792" y="182" width="192" height="32" rx="8" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
 <text x="806" y="203" class="lbl">Supplier risk scoring</text>
-<rect x="792" y="222" width="192" height="32" rx="8" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
-<text x="806" y="243" class="lbl">Executive summary</text>
-<path d="M788,62 L780,62 L780,254 L788,254" fill="none" stroke="#aab6c8" stroke-width="1.6"/>
-<path d="M988,62 L996,62 L996,254 L988,254" fill="none" stroke="#aab6c8" stroke-width="1.6"/>
-<line x1="744" y1="158" x2="778" y2="158" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M788,62 L780,62 L780,214 L788,214" fill="none" stroke="#aab6c8" stroke-width="1.6"/>
+<path d="M988,62 L996,62 L996,214 L988,214" fill="none" stroke="#aab6c8" stroke-width="1.6"/>
+<line x1="744" y1="138" x2="778" y2="138" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
 <rect x="1016" y="106" width="152" height="84" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
 <rect x="1016" y="118" width="4" height="60" rx="2" fill="#d95926"/>
 <text x="1036" y="136" style="font-size:18px;font-weight:600;fill:#e8eef5">Streamlit</text>
 <text x="1036" y="162" class="lbl2">decision workflow</text>
-<line x1="998" y1="158" x2="1014" y2="160" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="998" y1="138" x2="1014" y2="160" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
 <rect x="1016" y="204" width="152" height="24" rx="12" fill="none" stroke="#d95926" stroke-width="1.4"/>
 <text x="1092" y="221" text-anchor="middle" class="lbl2">Approve</text>
 <rect x="1016" y="234" width="152" height="24" rx="12" fill="none" stroke="#d95926" stroke-width="1.4"/>
@@ -68,6 +66,10 @@ text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Ar
 <rect x="1016" y="264" width="152" height="24" rx="12" fill="none" stroke="#d95926" stroke-width="1.4"/>
 <text x="1092" y="281" text-anchor="middle" class="lbl2">Discard</text>
 <text x="1092" y="314" text-anchor="middle" class="cap">human review</text>
+<rect x="792" y="238" width="192" height="32" rx="8" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<text x="806" y="259" class="lbl">Executive summary</text>
+<text x="792" y="296" class="cap">with a teammate</text>
+<path d="M1014,216 L1002,216 L1002,254 L990,254" fill="none" stroke="#aab6c8" stroke-width="1.4" marker-end="url(#arr)"/>
 <rect x="32" y="340" width="700" height="84" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
 <text x="52" y="370" class="cap">Execution traces</text>
 <text x="52" y="402" class="lbl">agent choice · parameters · outputs · latency, kept in session history</text>

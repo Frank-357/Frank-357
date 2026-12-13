@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="476" viewBox="0 0 1200 476" role="img" aria-labelledby="t d">
 <title id="t">Insiders Sell, Funds Buy: research workflow and who did what</title>
-<desc id="d">Research workflow in six stages. 1. Research question: Among stocks funds were buying, do insider sales predict worse?; 2. Financial data: SEC Form 4 and 13F filings, prices, 31 quarters, 2018Q1–2025Q3; 3. Data engineering: 47.9M fund holding rows in Snowflake, GCS, Cloud Run, Cloud SQL, Databricks; 4. Signal construction: Event date: quarter end + 45 days, 2×2 cells: insiders sell × funds buy; 5. Statistical validation: Clustered t test, block bootstrap, 11 robustness variants; 6. Findings: Sell + buy vs buy only: +1.40 pp, p = 0.45, not significant. Who did what. Project Lead / PM: Direction and research design, Rules, data freeze, scope calls, Merged 100 of 111 team PRs; My technical work: Signal spec, data model v1, Backtest SQL, statistical tests, Reconciliation, Cloud Run deploy; Teammates built: Form 4 feed, Cloud SQL store, Databricks 13F pipeline, Star schema, app, MCP server; AI assistance: Claude Code on most commits, Drafted most of my reviews, Design and merge calls: mine.</desc>
+<desc id="d">Research workflow in six stages. 1. Research question: Among stocks funds were buying, do insider sales predict worse returns?; 2. Financial data: SEC Form 4 and 13F filings, prices, 31 quarters, 2018Q1–2025Q3; 3. Data engineering: 47.9M fund holding rows in Snowflake, GCS, Cloud Run, Cloud SQL, Databricks; 4. Signal construction: Event date: quarter end + 45 days, 2×2 cells: insiders sell × funds buy; 5. Statistical validation: Clustered t test, block bootstrap, 11 robustness variants; 6. Findings: Sell + buy vs buy only: +1.40 pp, p = 0.45, not significant. Who did what. Project Lead / PM: Direction and research design, Rules, data freeze, scope calls, Merged 100 of 111 team PRs; My technical work: Signal spec, data model v1, Backtest SQL, statistical tests, Reconciliation, Cloud Run deploy; Teammates built: Form 4 feed, Cloud SQL store, Databricks 13F pipeline, Star schema, app, MCP server; AI assistance: Claude Code on most commits, Drafted most of my reviews, Design and merge calls: mine.</desc>
 <style>
 text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
 .lbl{font-size:15px;fill:#e8eef5}
@@ -27,7 +27,7 @@ text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Ar
 <text x="52" y="58" class="num">01</text>
 <text x="84" y="58" style="font-size:18px;font-weight:600;fill:#e8eef5">Research question</text>
 <text x="52" y="84" class="lbl2">Among stocks funds were buying,</text>
-<text x="52" y="106" class="lbl2" style="fill:#7c8aa0">do insider sales predict worse?</text>
+<text x="52" y="106" class="lbl2" style="fill:#7c8aa0">do insider sales predict worse returns?</text>
 <line x1="374" y1="80.0" x2="426" y2="80.0" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
 <rect x="430" y="28" width="340" height="104" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
 <rect x="430" y="40" width="4" height="80" rx="2" fill="#3987e5"/>

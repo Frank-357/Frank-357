@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="452" viewBox="0 0 1200 452" role="img" aria-labelledby="t d">
 <title id="t">Autonomous Factor Research Harness: loop and audit findings</title>
-<desc id="d">An LLM agent proposes factor expressions; an evaluation module the agent was not allowed to edit scores each candidate in order: Discovery 2021, Validation 2022, Correlation screen vs archive, Holdout 2023; candidates that pass go to the factor archive, and results feed the next proposal. Agent trials: Trial counter reached 4,622; about 2,850 trials have records, across 19 factor families. Audit: A documented holdout rule was never enforced in code. Enforcing it removed 197 of 670 archived factors (29%); it is now a schema check. Attribution: Best backtest's headline ratio came mostly from cash and market exposure, not stock selection. No significant alpha: now a research platform. A later review found the 2023 holdout was reused during the search, so results are exploratory.</desc>
+<desc id="d">An LLM agent proposes factor expressions; an evaluation module the agent was not allowed to edit scores each candidate in order: Discovery 2021, Validation 2022, Correlation screen vs archive, Holdout 2023; kept candidates go to the factor archive, and results feed the next proposal. Agent trials: Trial counter reached 4,622; about 2,850 trials have records, across 19 factor families. Audit: A documented holdout rule was never enforced in code. Enforcing it removed 197 of 670 archived factors (29%); it is now a schema check. Attribution: Headline return to volatility ratio came mostly from cash, market and style exposure, not stock selection; no significant alpha. A later review found the 2023 holdout was reused during the search, so results are exploratory.</desc>
 <style>
 text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
 .lbl{font-size:15px;fill:#e8eef5}
@@ -52,8 +52,7 @@ text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Ar
 <rect x="1016" y="40" width="152" height="104" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
 <rect x="1016" y="52" width="4" height="80" rx="2" fill="#c98500"/>
 <text x="1036" y="70" style="font-size:18px;font-weight:600;fill:#e8eef5">Archive</text>
-<text x="1036" y="96" class="lbl2">passed all</text>
-<text x="1036" y="118" class="lbl2">gates</text>
+<text x="1036" y="96" class="lbl2">kept factors</text>
 <line x1="976" y1="92" x2="1014" y2="92" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
 <path d="M1092,146 C1092,214 122,214 122,148" fill="none" stroke="#aab6c8" stroke-width="1.4" stroke-dasharray="5 6" marker-end="url(#arr)"/>
 <text x="607" y="226" text-anchor="middle" class="lbl2">results feed the next proposal</text>
@@ -73,9 +72,9 @@ text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Ar
 <rect x="766" y="252" width="402" height="146" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
 <rect x="766" y="264" width="4" height="122" rx="2" fill="#c98500"/>
 <text x="786" y="282" style="font-size:18px;font-weight:600;fill:#e8eef5">Attribution</text>
-<text x="786" y="308" class="lbl2">Best backtest's headline ratio came</text>
-<text x="786" y="330" class="lbl2">mostly from cash and market exposure,</text>
-<text x="786" y="352" class="lbl2">not stock selection. No significant</text>
-<text x="786" y="374" class="lbl2">alpha: now a research platform.</text>
+<text x="786" y="308" class="lbl2">Headline return to volatility ratio came</text>
+<text x="786" y="330" class="lbl2">mostly from cash, market and style</text>
+<text x="786" y="352" class="lbl2">exposure, not stock selection;</text>
+<text x="786" y="374" class="lbl2">no significant alpha.</text>
 <text x="32" y="430" class="note">A later review found the 2023 holdout was reused during the search, so results are exploratory.</text>
 </svg>
