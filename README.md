@@ -36,17 +36,17 @@ I'm looking for **Summer 2027 internships** in investment data science, portfoli
 
 ### 02 · Autonomous Factor Research Harness
 
-**Individual project** · personal research · Microsoft Qlib · Feb&nbsp;–&nbsp;Jul 2026 · private repository
+**Individual project** · personal research · Microsoft Qlib · Feb&nbsp;–&nbsp;Jul 2026 · research code is private · [Prototype and case study (synthetic data)](https://github.com/Frank-357/factor-harness)
 
 <img src="assets/harness.svg" width="100%" alt="Diagram of the research loop: an LLM agent proposes factor expressions, an evaluation module the agent was not allowed to edit scores them on 2021 discovery, 2022 validation, a correlation screen and the 2023 holdout, and results feed the next proposal. Below it, the audit findings described in the bullets.">
 
 - **Design.** I designed an evaluation harness for factor research run by AI agents, adapting Karpathy's [autoresearch](https://github.com/karpathy/autoresearch) loop: an LLM agent writes factor expressions and records results, and a separate evaluation module, which the agent was not allowed to edit, scores each candidate on 2021 discovery and 2022 validation windows, screens it for correlation with archived factors, then tests it on a 2023 holdout.
 - **Audit.** The agents' trial counter reached 4,622, but only about 2,850 trials have logged records. A documented holdout rule had never been enforced in code: enforcing it removed **197 of 670 archived factors (29%)**, 194 of them because their sign flipped out of sample, and it is now a schema check, so rows that fail it can no longer be loaded. A later review also found that the 2023 holdout had been reused during the search, with factors that passed it fed back to the agent, so all results are exploratory.
-- **Attribution.** An attribution showed that the best backtest's headline return to volatility ratio came mostly from cash holdings and market and style exposure rather than stock selection, and multiple testing checks found no statistically significant alpha, so I stopped treating the project as an alpha search and kept it as a research platform. AI: agents ran the trials and much of the analysis.
+- **Attribution.** An attribution showed that the best backtest's headline return to volatility ratio came mostly from cash holdings and market and style exposure rather than stock selection, and multiple testing checks found no statistically significant alpha, so I stopped treating the project as an alpha search and kept it as a research platform. A public prototype on synthetic data adds hash checks on every rule module, a holdout ledger that allows one look per candidate across runs, and attribution net of costs. AI: agents ran the trials and much of the analysis.
 
 ### 03 · Can Payment Reminders Reduce Credit Card Delinquency?
 
-**Individual project** · **simulated data** · University of Chicago, ADSP 31014 Statistical Models for Data Science · Nov&nbsp;–&nbsp;Dec 2026
+**Individual project** · **simulated data** · University of Chicago, ADSP 31014 Statistical Models for Data Science · Nov&nbsp;–&nbsp;Dec 2026 · [Repository](https://github.com/Frank-357/payment-reminder-experiment)
 
 <img src="assets/experiment.svg" width="100%" alt="Diagram of the simulated A/B experiment: randomization of 17,156 simulated cardholders, the sample size and power design, the frequentist, Bayesian and business readouts of one simulated run, and calibration across 1,000 repeated simulated experiments. All data are simulated; details are in the bullets below.">
 
