@@ -52,7 +52,7 @@ I'm looking for **Summer 2027 internships** in investment data science, portfoli
 
 - **Question and design.** A credit risk question on simulated data: does an app push plus SMS three days before the due date reduce early delinquency, measured as the share of cardholders who pay at least the minimum within 30 days after the due date? To detect a planned lift of +1 percentage point (pp) from an assumed 92% baseline with a one sided test (alpha = 0.05, 80% power), the design needs **8,578 cardholders per group** (17,156 total); the same test has only 34% power if the true lift is +0.5 pp.
 - **Validation and analysis.** Across **1,000 simulated experiments** and 1,000 A/A tests, the design reached 79.2% power, a 4.4% false positive rate and 94.3% coverage of the one sided 95% bound, each within simulation error of its design value. In one simulated run (true effect +1.00 pp) the estimate was +1.39 pp (one sided p = 0.00026, 95% lower bound +0.73 pp), and a PyMC model with a weak prior gave +1.38 pp (95% credible interval 0.58 to 2.15 pp). Even a skeptical prior leaves about 0.91 probability that the effect exceeds the 0.04 pp needed to cover the assumed reminder cost, so the rollout decision does not flip.
-- **Limits.** All data are simulated, and the baseline and costs are assumptions. I framed the question and made the design decisions. AI: the code, including a separate verification script (32 of 32 checks pass), was written with Claude Code.
+- **Limits.** All data are simulated, and the baseline and costs are assumptions. I framed the question and made the design decisions. AI: the code, including a separate verification script (35 of 35 checks pass), was written with Claude Code.
 
 ### 04 · Procurement Pilot
 
