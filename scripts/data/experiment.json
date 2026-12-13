@@ -9,7 +9,9 @@
     "n_per_group": 8578,
     "n_total": 17156,
     "n_per_group_two_sided": 10890,
-    "test": "one sided two proportion z test, H1: tau > 0"
+    "test": "one sided two proportion z test, H1: tau > 0",
+    "power_at_half_mde": 0.337,
+    "power_at_half_mde_note": "analytic power of the 8,578 per group design if the true lift is +0.5 pt (simulation 0.339)"
   },
   "design_stage_simulation": {
     "runs": 20000,
@@ -238,6 +240,8 @@
   },
   "decision": {
     "break_even_pt": 0.04,
-    "note": "break even effect under assumed costs: $0.02 per reminder, $50 per avoided delinquency (assumptions, not data)"
+    "note": "break even effect under assumed costs: $0.02 per reminder, $50 per avoided delinquency (assumptions, not data)",
+    "skeptical_p_above_break_even": 0.91,
+    "skeptical_note": "P(effect > 0.04 pt) under the skeptical prior N(0, 0.2 pt): exact grid 0.907, MCMC 0.912"
   }
 }

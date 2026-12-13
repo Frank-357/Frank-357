@@ -1,18 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="t d">
-<title id="t">Can Payment Reminders Reduce Credit Card Delinquency?</title>
-<desc id="d">Simulated A/B experiment; all data are simulated. 17,156 simulated cardholders randomized 50/50 to no reminder or an app push plus SMS three days before the due date. Payment rate = share who paid at least the minimum within 30 days after the due date. Design: one sided test, alpha 0.05, power 80%, minimum detectable effect +1 pt from an assumed 92% baseline, 8,578 per group. One simulated experiment (true effect +1.00 pt): Frequentist test: estimate +1.39 pt, one sided p = 0.00026, 95% lower bound +0.73 pt; Bayesian model (PyMC): posterior mean +1.38 pt (weak prior), 95% credible interval 0.58 to 2.15, skeptical 0.28 / optimistic 2.02 pt; Business decision: lower bound +0.73 pt is far above, the 0.04 pt break even effect, (costs are assumptions). Across 1,000 simulated experiments: empirical power 79.2% (design 80% · MC SE 1.3 pt); false positive rate 4.4% (1,000 A/A tests · design 5%); one sided bound coverage 94.3% (design 95%); two sided CI coverage 95.1% (design 95%).</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="616" viewBox="0 0 1200 616" role="img" aria-labelledby="t d">
+<title id="t">Payment reminder experiment (simulated data)</title>
+<desc id="d">Simulated A/B experiment on a credit risk question; all data are simulated. 17,156 simulated cardholders randomized 50/50 to no reminder or an app push plus SMS three days before the due date. Payment rate = share who paid at least the minimum within 30 days after the due date. Design: one sided, alpha 0.05, power 80%, planned lift +1 pp (92% → 93%), 8,578 per group; 34% power if the true lift is +0.5 pp. One simulated experiment (true effect +1.00 pp): Frequentist test: estimate +1.39 pp, one sided p = 0.00026, 95% lower bound +0.73 pp; Bayesian model (PyMC): posterior mean +1.38 pp (weak prior), 95% credible interval 0.58 to 2.15 pp, skeptical prior: P(effect &gt; 0.04 pp) ≈ 0.91; Business decision: lower bound +0.73 pp is far above, the 0.04 pp needed to cover the, reminder cost (costs assumed). Across 1,000 simulated experiments: empirical power 79.2% (design 80%); false positive rate 4.4% (1,000 A/A tests · design 5%); one sided bound coverage 94.3% (design 95%); two sided CI coverage 95.1% (design 95%).</desc>
 <style>
 text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
-.h{font-size:26px;font-weight:600;fill:#e8eef5}
-.sub{font-size:16px;fill:#7c8aa0;letter-spacing:.3px}
-.lbl{font-size:16px;fill:#e8eef5}
+.lbl{font-size:15px;fill:#e8eef5}
 .lbl2{font-size:15px;fill:#aab6c8}
-.cap{font-size:13px;fill:#7c8aa0;letter-spacing:1.4px;text-transform:uppercase}
-.num{font-size:13px;font-weight:700;fill:#7c8aa0;letter-spacing:1px}
-.mono{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;fill:#aab6c8}
-.flow{stroke:#e07a8a;stroke-width:3;stroke-linecap:round;stroke-dasharray:14 700;animation:run 4s linear infinite}@keyframes run{from{stroke-dashoffset:714}to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
-@media (prefers-reduced-motion: reduce){.flow{display:none}}
+.note{font-size:16px;fill:#7c8aa0}
+.cap{font-size:15px;fill:#7c8aa0;letter-spacing:1.4px;text-transform:uppercase}
+.num{font-size:15px;font-weight:700;fill:#7c8aa0;letter-spacing:1px}
+
 </style>
 <defs>
 <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">
@@ -20,105 +16,79 @@ text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Ar
 </linearGradient>
 <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
 <path d="M0,0 L10,5 L0,10 z" fill="#aab6c8"/></marker>
-<clipPath id="cardclip"><rect x="1" y="1" width="1198" height="688" rx="18"/></clipPath>
+<clipPath id="cardclip"><rect x="1" y="1" width="1198" height="614" rx="18"/></clipPath>
 </defs>
-<rect x="1" y="1" width="1198" height="688" rx="18" fill="url(#cardbg)"/>
+<rect x="1" y="1" width="1198" height="614" rx="18" fill="url(#cardbg)"/>
 <rect x="0" y="0" width="1200" height="5" fill="#800000" clip-path="url(#cardclip)"/>
-<rect x="1" y="1" width="1198" height="688" rx="18" fill="none" stroke="#24304a" stroke-width="1.5"/>
+<rect x="1" y="1" width="1198" height="614" rx="18" fill="none" stroke="#24304a" stroke-width="1.5"/>
 
-<text x="32" y="52" class="h">Can Payment Reminders Reduce Credit Card Delinquency?</text>
-<text x="32" y="80" class="sub">Simulated A/B experiment · all data simulated · ADSP 31014 Statistical Models for Data Science · Dec 2026</text>
-<rect x="1010" y="30" width="158" height="30" rx="15" fill="none" stroke="#c98500" stroke-width="1.6"/><text x="1089" y="50" text-anchor="middle" style="font-size:13px;font-weight:700;letter-spacing:1.6px;fill:#c98500">SIMULATED DATA</text>
-<text x="32" y="118" class="cap">Experimental design</text>
-<path d="M117,202 L392,202" class="flow" fill="none"/>
-<rect x="32" y="150" width="170" height="104" rx="10" fill="#131d31" stroke="#aab6c8" stroke-width="1.6"/>
-<rect x="32" y="160" width="4" height="84" rx="2" fill="#aab6c8"/>
-<text x="50" y="179" style="font-size:18px;font-weight:600;fill:#e8eef5">Cardholders</text>
-<text x="50" y="204" class="lbl2">simulated</text>
-<text x="50" y="225" class="lbl2">N = 17,156</text>
-<line x1="204" y1="202" x2="230" y2="202" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="232" y="160" width="124" height="84" rx="10" fill="#131d31" stroke="#e07a8a" stroke-width="1.6"/>
-<rect x="232" y="170" width="4" height="64" rx="2" fill="#e07a8a"/>
-<text x="250" y="189" style="font-size:18px;font-weight:600;fill:#e8eef5">Randomize</text>
-<text x="250" y="214" class="lbl2">50 / 50</text>
-<line x1="358" y1="192" x2="388" y2="172" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<line x1="358" y1="212" x2="388" y2="268" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="392" y="130" width="316" height="84" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
-<rect x="392" y="140" width="4" height="64" rx="2" fill="#3987e5"/>
-<text x="410" y="159" style="font-size:18px;font-weight:600;fill:#e8eef5">Control: no reminder</text>
-<text x="410" y="184" class="lbl2">assumed payment rate 92%</text>
-<rect x="392" y="226" width="316" height="84" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
-<rect x="392" y="236" width="4" height="64" rx="2" fill="#199e70"/>
-<text x="410" y="255" style="font-size:18px;font-weight:600;fill:#e8eef5">Treatment: push + SMS</text>
-<text x="410" y="280" class="lbl2">3 days before the due date</text>
-<text x="32" y="338" class="lbl2" style="font-size:14px;fill:#7c8aa0">Payment rate = share who paid at least the minimum within 30 days after the due date</text>
-<text x="740" y="118" class="cap">Sample size and power</text>
-<rect x="740" y="130" width="428" height="180" rx="10" fill="#131d31" stroke="#c98500" stroke-width="1.6"/>
-<rect x="740" y="140" width="4" height="160" rx="2" fill="#c98500"/>
-<text x="758" y="160" class="lbl2">one sided, α = 0.05</text>
-<text x="758" y="182" class="lbl2">power 80%</text>
-<text x="758" y="204" class="lbl2">MDE +1 pt (92% → 93%)</text>
-<text x="758" y="260" style="font-size:30px;font-weight:600;fill:#e8eef5">n = 8,578</text>
-<text x="758" y="286" class="lbl2">per group · 17,156 total</text>
-<line x1="986" y1="260" x2="1150" y2="260" stroke="#7c8aa0" stroke-opacity=".6"/>
-<line x1="986" y1="152" x2="986" y2="260" stroke="#7c8aa0" stroke-opacity=".6"/>
-<line x1="986" y1="173.6" x2="1150" y2="173.6" stroke="#7c8aa0" stroke-dasharray="3 3"/>
-<line x1="1073.9" y1="152" x2="1073.9" y2="260" stroke="#7c8aa0" stroke-dasharray="3 3"/>
-<text x="981" y="177.6" text-anchor="end" style="font-size:11px;fill:#aab6c8">80%</text>
-<text x="1073.9" y="273" text-anchor="middle" style="font-size:11px;fill:#aab6c8">8,578</text>
-<polyline points="996.2,237.0 1006.5,224.5 1016.8,213.5 1027.0,203.7 1037.2,195.2 1047.5,187.8 1057.8,181.6 1068.0,176.3 1073.9,173.6 1088.5,168.1 1109.0,162.5 1150.0,156.3" fill="none" stroke="#aab6c8" stroke-width="1.6"/>
-<circle cx="996.2" cy="236.7" r="2.8" fill="#c98500"/>
-<circle cx="1006.5" cy="226.2" r="2.8" fill="#c98500"/>
-<circle cx="1016.8" cy="213.3" r="2.8" fill="#c98500"/>
-<circle cx="1027.0" cy="204.3" r="2.8" fill="#c98500"/>
-<circle cx="1037.2" cy="195.0" r="2.8" fill="#c98500"/>
-<circle cx="1047.5" cy="188.2" r="2.8" fill="#c98500"/>
-<circle cx="1057.8" cy="181.1" r="2.8" fill="#c98500"/>
-<circle cx="1068.0" cy="174.6" r="2.8" fill="#c98500"/>
-<circle cx="1073.9" cy="174.1" r="2.8" fill="#c98500"/>
-<circle cx="1088.5" cy="167.7" r="2.8" fill="#c98500"/>
-<circle cx="1109.0" cy="162.3" r="2.8" fill="#c98500"/>
-<circle cx="1150.0" cy="156.5" r="2.8" fill="#c98500"/>
-<text x="1068" y="146" text-anchor="middle" style="font-size:11px;fill:#7c8aa0">power vs n per group</text>
-<text x="1154" y="300" text-anchor="end" style="font-size:11px;fill:#7c8aa0">dots: simulation · line: formula</text>
-<text x="32" y="372" class="cap">One simulated experiment (true effect +1.00 pt)</text>
-<rect x="32" y="384" width="368" height="112" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
-<rect x="32" y="394" width="4" height="92" rx="2" fill="#3987e5"/>
-<text x="50" y="413" style="font-size:18px;font-weight:600;fill:#e8eef5">Frequentist test</text>
-<text x="50" y="438" class="lbl2">estimate +1.39 pt, one sided p = 0.00026</text>
-<text x="50" y="459" class="lbl2">95% lower bound +0.73 pt</text>
-<rect x="416" y="384" width="368" height="112" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
-<rect x="416" y="394" width="4" height="92" rx="2" fill="#199e70"/>
-<text x="434" y="413" style="font-size:18px;font-weight:600;fill:#e8eef5">Bayesian model (PyMC)</text>
-<text x="434" y="438" class="lbl2">posterior mean +1.38 pt (weak prior)</text>
-<text x="434" y="459" class="lbl2">95% credible interval 0.58 to 2.15</text>
-<text x="434" y="480" class="lbl2">skeptical 0.28 / optimistic 2.02 pt</text>
-<rect x="800" y="384" width="368" height="112" rx="10" fill="#131d31" stroke="#d95926" stroke-width="1.6"/>
-<rect x="800" y="394" width="4" height="92" rx="2" fill="#d95926"/>
-<text x="818" y="413" style="font-size:18px;font-weight:600;fill:#e8eef5">Business decision</text>
-<text x="818" y="438" class="lbl2">lower bound +0.73 pt is far above</text>
-<text x="818" y="459" class="lbl2">the 0.04 pt break even effect</text>
-<text x="818" y="480" class="lbl2">(costs are assumptions)</text>
-<text x="32" y="534" class="cap">Across 1,000 repeated simulated experiments</text>
-<rect x="32" y="546" width="272" height="96" rx="12" fill="#131d31" stroke="#24304a"/>
-<rect x="32" y="560" width="4" height="68" rx="2" fill="#c98500"/>
-<text x="52" y="584" style="font-size:28px;font-weight:600;fill:#e8eef5">79.2%</text>
-<text x="52" y="608" class="lbl2">empirical power</text>
-<text x="52" y="628" class="lbl2" style="font-size:14px;fill:#7c8aa0">design 80% · MC SE 1.3 pt</text>
-<rect x="320" y="546" width="272" height="96" rx="12" fill="#131d31" stroke="#24304a"/>
-<rect x="320" y="560" width="4" height="68" rx="2" fill="#d95926"/>
-<text x="340" y="584" style="font-size:28px;font-weight:600;fill:#e8eef5">4.4%</text>
-<text x="340" y="608" class="lbl2">false positive rate</text>
-<text x="340" y="628" class="lbl2" style="font-size:14px;fill:#7c8aa0">1,000 A/A tests · design 5%</text>
-<rect x="608" y="546" width="272" height="96" rx="12" fill="#131d31" stroke="#24304a"/>
-<rect x="608" y="560" width="4" height="68" rx="2" fill="#3987e5"/>
-<text x="628" y="584" style="font-size:28px;font-weight:600;fill:#e8eef5">94.3%</text>
-<text x="628" y="608" class="lbl2">one sided bound coverage</text>
-<text x="628" y="628" class="lbl2" style="font-size:14px;fill:#7c8aa0">design 95%</text>
-<rect x="896" y="546" width="272" height="96" rx="12" fill="#131d31" stroke="#24304a"/>
-<rect x="896" y="560" width="4" height="68" rx="2" fill="#199e70"/>
-<text x="916" y="584" style="font-size:28px;font-weight:600;fill:#e8eef5">95.1%</text>
-<text x="916" y="608" class="lbl2">two sided CI coverage</text>
-<text x="916" y="628" class="lbl2" style="font-size:14px;fill:#7c8aa0">design 95%</text>
-<text x="32" y="670" class="lbl2" style="font-size:14px;fill:#7c8aa0">All data are simulated; this is not a real bank experiment. Each rate is within Monte Carlo error of its design value.</text>
+<rect x="1010" y="18" width="158" height="30" rx="15" fill="none" stroke="#c98500" stroke-width="1.6"/><text x="1089" y="38" text-anchor="middle" style="font-size:15px;font-weight:700;letter-spacing:1.4px;fill:#c98500">SIMULATED DATA</text>
+<text x="32" y="42" class="cap">Experimental design</text>
+<rect x="32" y="76" width="170" height="96" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="32" y="88" width="4" height="72" rx="2" fill="#e07a8a"/>
+<text x="52" y="106" style="font-size:18px;font-weight:600;fill:#e8eef5">Cardholders</text>
+<text x="52" y="132" class="lbl2">N = 17,156</text>
+<line x1="204" y1="124" x2="230" y2="124" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="232" y="82" width="124" height="84" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="232" y="94" width="4" height="60" rx="2" fill="#aab6c8"/>
+<text x="252" y="112" style="font-size:18px;font-weight:600;fill:#e8eef5">Randomize</text>
+<text x="252" y="138" class="lbl2">50 / 50</text>
+<line x1="358" y1="114" x2="388" y2="96" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<line x1="358" y1="134" x2="388" y2="192" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="392" y="56" width="316" height="84" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="392" y="68" width="4" height="60" rx="2" fill="#3987e5"/>
+<text x="412" y="86" style="font-size:18px;font-weight:600;fill:#e8eef5">Control: no reminder</text>
+<text x="412" y="112" class="lbl2">assumed payment rate 92%</text>
+<rect x="392" y="152" width="316" height="84" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="392" y="164" width="4" height="60" rx="2" fill="#3987e5"/>
+<text x="412" y="182" style="font-size:18px;font-weight:600;fill:#e8eef5">Treatment: push + SMS</text>
+<text x="412" y="208" class="lbl2">3 days before the due date</text>
+<text x="740" y="42" class="cap">Sample size and power</text>
+<rect x="740" y="56" width="428" height="180" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="740" y="68" width="4" height="156" rx="2" fill="#d95926"/>
+<text x="760" y="88" class="lbl2">one sided, alpha 0.05, power 80%</text>
+<text x="760" y="112" class="lbl2">planned lift +1 pp (92% → 93%)</text>
+<text x="760" y="172" style="font-size:30px;font-weight:600;fill:#e8eef5">n = 8,578 per group</text>
+<text x="760" y="204" class="lbl2">17,156 total · 34% power if the true lift is +0.5 pp</text>
+<text x="32" y="270" class="note">Payment rate = share who paid at least the minimum within 30 days after the due date</text>
+<text x="32" y="302" class="cap">One simulated experiment (true effect +1.00 pp)</text>
+<rect x="32" y="316" width="368" height="112" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="32" y="328" width="4" height="88" rx="2" fill="#c98500"/>
+<text x="52" y="346" style="font-size:18px;font-weight:600;fill:#e8eef5">Frequentist test</text>
+<text x="52" y="372" class="lbl2">estimate +1.39 pp, one sided p = 0.00026</text>
+<text x="52" y="394" class="lbl2">95% lower bound +0.73 pp</text>
+<rect x="416" y="316" width="368" height="112" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="416" y="328" width="4" height="88" rx="2" fill="#c98500"/>
+<text x="436" y="346" style="font-size:18px;font-weight:600;fill:#e8eef5">Bayesian model (PyMC)</text>
+<text x="436" y="372" class="lbl2">posterior mean +1.38 pp (weak prior)</text>
+<text x="436" y="394" class="lbl2">95% credible interval 0.58 to 2.15 pp</text>
+<text x="436" y="416" class="lbl2">skeptical prior: P(effect &gt; 0.04 pp) ≈ 0.91</text>
+<rect x="800" y="316" width="368" height="112" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="800" y="328" width="4" height="88" rx="2" fill="#d95926"/>
+<text x="820" y="346" style="font-size:18px;font-weight:600;fill:#e8eef5">Business decision</text>
+<text x="820" y="372" class="lbl2">lower bound +0.73 pp is far above</text>
+<text x="820" y="394" class="lbl2">the 0.04 pp needed to cover the</text>
+<text x="820" y="416" class="lbl2">reminder cost (costs assumed)</text>
+<text x="32" y="464" class="cap">Across 1,000 repeated simulated experiments</text>
+<rect x="32" y="478" width="272" height="98" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="32" y="490" width="4" height="74" rx="2" fill="#199e70"/>
+<text x="52" y="516" style="font-size:28px;font-weight:600;fill:#e8eef5">79.2%</text>
+<text x="52" y="540" class="lbl2">empirical power</text>
+<text x="52" y="562" class="lbl2" style="fill:#7c8aa0">design 80%</text>
+<rect x="320" y="478" width="272" height="98" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="320" y="490" width="4" height="74" rx="2" fill="#199e70"/>
+<text x="340" y="516" style="font-size:28px;font-weight:600;fill:#e8eef5">4.4%</text>
+<text x="340" y="540" class="lbl2">false positive rate</text>
+<text x="340" y="562" class="lbl2" style="fill:#7c8aa0">1,000 A/A tests · design 5%</text>
+<rect x="608" y="478" width="272" height="98" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="608" y="490" width="4" height="74" rx="2" fill="#199e70"/>
+<text x="628" y="516" style="font-size:28px;font-weight:600;fill:#e8eef5">94.3%</text>
+<text x="628" y="540" class="lbl2">one sided bound coverage</text>
+<text x="628" y="562" class="lbl2" style="fill:#7c8aa0">design 95%</text>
+<rect x="896" y="478" width="272" height="98" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="896" y="490" width="4" height="74" rx="2" fill="#199e70"/>
+<text x="916" y="516" style="font-size:28px;font-weight:600;fill:#e8eef5">95.1%</text>
+<text x="916" y="540" class="lbl2">two sided CI coverage</text>
+<text x="916" y="562" class="lbl2" style="fill:#7c8aa0">design 95%</text>
+<text x="32" y="602" class="note">All data are simulated; this is not a real bank experiment. Each rate is within Monte Carlo error of its design value.</text>
 </svg>

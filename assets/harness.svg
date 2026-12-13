@@ -1,18 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="516" viewBox="0 0 1200 516" role="img" aria-labelledby="t d">
-<title id="t">Autonomous Factor Research Harness</title>
-<desc id="d">An LLM agent proposes factor expressions; a fixed evaluator the agent may not edit scores each candidate on separate discovery 2021, validation 2022 and holdout 2023 windows, with a correlation screen against the factor archive. Scale: ~4,600 agent trials across 19 factor families. Audit: A documented holdout rule was never enforced in code → enforcing it removed 197 of 670 archived factors (29%), then made it a schema check. Attribution: Best backtest's headline ratio came mostly from cash and market exposure; no significant alpha → repositioned as a research platform. The audit also found the 2023 holdout was reused during the search, so all results are treated as exploratory.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="452" viewBox="0 0 1200 452" role="img" aria-labelledby="t d">
+<title id="t">Autonomous Factor Research Harness: loop and audit findings</title>
+<desc id="d">An LLM agent proposes factor expressions; an evaluation module the agent was not allowed to edit scores each candidate in order: Discovery 2021, Validation 2022, Correlation screen vs archive, Holdout 2023; candidates that pass go to the factor archive, and results feed the next proposal. Agent trials: Trial counter reached 4,622; about 2,850 trials have records, across 19 factor families. Audit: A documented holdout rule was never enforced in code. Enforcing it removed 197 of 670 archived factors (29%); it is now a schema check. Attribution: Best backtest's headline ratio came mostly from cash and market exposure, not stock selection. No significant alpha: now a research platform. A later review found the 2023 holdout was reused during the search, so results are exploratory.</desc>
 <style>
 text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Arial,sans-serif}
-.h{font-size:26px;font-weight:600;fill:#e8eef5}
-.sub{font-size:16px;fill:#7c8aa0;letter-spacing:.3px}
-.lbl{font-size:16px;fill:#e8eef5}
+.lbl{font-size:15px;fill:#e8eef5}
 .lbl2{font-size:15px;fill:#aab6c8}
-.cap{font-size:13px;fill:#7c8aa0;letter-spacing:1.4px;text-transform:uppercase}
-.num{font-size:13px;font-weight:700;fill:#7c8aa0;letter-spacing:1px}
-.mono{font-family:'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;fill:#aab6c8}
-.flow{stroke:#e07a8a;stroke-width:3;stroke-linecap:round;stroke-dasharray:14 900;animation:run 4s linear infinite}@keyframes run{from{stroke-dashoffset:914}to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){*{animation:none!important}}
-@media (prefers-reduced-motion: reduce){.flow{display:none}}
+.note{font-size:16px;fill:#7c8aa0}
+.cap{font-size:15px;fill:#7c8aa0;letter-spacing:1.4px;text-transform:uppercase}
+.num{font-size:15px;font-weight:700;fill:#7c8aa0;letter-spacing:1px}
+
 </style>
 <defs>
 <linearGradient id="cardbg" x1="0" y1="0" x2="1" y2="1">
@@ -20,67 +16,66 @@ text{font-family:'Avenir Next','Avenir','Segoe UI','Helvetica Neue',Helvetica,Ar
 </linearGradient>
 <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
 <path d="M0,0 L10,5 L0,10 z" fill="#aab6c8"/></marker>
-<clipPath id="cardclip"><rect x="1" y="1" width="1198" height="514" rx="18"/></clipPath>
+<clipPath id="cardclip"><rect x="1" y="1" width="1198" height="450" rx="18"/></clipPath>
 </defs>
-<rect x="1" y="1" width="1198" height="514" rx="18" fill="url(#cardbg)"/>
+<rect x="1" y="1" width="1198" height="450" rx="18" fill="url(#cardbg)"/>
 <rect x="0" y="0" width="1200" height="5" fill="#800000" clip-path="url(#cardclip)"/>
-<rect x="1" y="1" width="1198" height="514" rx="18" fill="none" stroke="#24304a" stroke-width="1.5"/>
+<rect x="1" y="1" width="1198" height="450" rx="18" fill="none" stroke="#24304a" stroke-width="1.5"/>
 
-<text x="32" y="52" class="h">Autonomous Factor Research Harness</text>
-<text x="32" y="80" class="sub">Microsoft Qlib · Karpathy's autoresearch loop adapted to factor research · Feb – Jul 2026</text>
-<path d="M137,174 L1095,174" class="flow" fill="none"/>
-<rect x="32" y="122" width="210" height="104" rx="10" fill="#131d31" stroke="#e07a8a" stroke-width="1.6"/>
-<rect x="32" y="132" width="4" height="84" rx="2" fill="#e07a8a"/>
-<text x="50" y="151" style="font-size:18px;font-weight:600;fill:#e8eef5">LLM agent</text>
-<text x="50" y="176" class="lbl2">proposes factor</text>
-<text x="50" y="197" class="lbl2">expressions</text>
-<rect x="282" y="104" width="700" height="140" rx="14" fill="none" stroke="#aab6c8" stroke-opacity=".5" stroke-dasharray="6 6"/>
-<text x="298" y="127" class="cap">Fixed evaluator (agent may not edit)</text>
-<rect x="300" y="142" width="150" height="84" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
-<rect x="300" y="152" width="4" height="64" rx="2" fill="#3987e5"/>
-<text x="318" y="171" style="font-size:18px;font-weight:600;fill:#e8eef5">Discovery</text>
-<text x="318" y="196" class="lbl2">2021</text>
-<line x1="450" y1="184" x2="472" y2="184" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="472" y="142" width="150" height="84" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
-<rect x="472" y="152" width="4" height="64" rx="2" fill="#3987e5"/>
-<text x="490" y="171" style="font-size:18px;font-weight:600;fill:#e8eef5">Validation</text>
-<text x="490" y="196" class="lbl2">2022</text>
-<line x1="622" y1="184" x2="644" y2="184" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="644" y="142" width="150" height="84" rx="10" fill="#131d31" stroke="#3987e5" stroke-width="1.6"/>
-<rect x="644" y="152" width="4" height="64" rx="2" fill="#3987e5"/>
-<text x="662" y="171" style="font-size:18px;font-weight:600;fill:#e8eef5">Holdout</text>
-<text x="662" y="196" class="lbl2">2023</text>
-<line x1="794" y1="184" x2="816" y2="184" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="816" y="142" width="150" height="84" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
-<rect x="816" y="152" width="4" height="64" rx="2" fill="#199e70"/>
-<text x="834" y="171" style="font-size:18px;font-weight:600;fill:#e8eef5">Correlation</text>
-<text x="834" y="196" class="lbl2">screen</text>
-<line x1="242" y1="174" x2="298" y2="174" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<rect x="1022" y="122" width="146" height="104" rx="10" fill="#131d31" stroke="#c98500" stroke-width="1.6"/>
-<rect x="1022" y="132" width="4" height="84" rx="2" fill="#c98500"/>
-<text x="1040" y="151" style="font-size:18px;font-weight:600;fill:#e8eef5">Factor</text>
-<text x="1040" y="176" class="lbl2">archive</text>
-<line x1="982" y1="174" x2="1020" y2="174" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
-<path d="M1095,226 C1095,286 137,286 137,228" fill="none" stroke="#aab6c8" stroke-width="1.4" stroke-dasharray="5 6" marker-end="url(#arr)"/>
-<text x="600" y="284" text-anchor="middle" class="lbl2">results feed the next proposal</text>
-<rect x="32" y="316" width="300" height="142" rx="10" fill="#131d31" stroke="#199e70" stroke-width="1.6"/>
-<rect x="32" y="326" width="4" height="122" rx="2" fill="#199e70"/>
-<text x="50" y="345" style="font-size:18px;font-weight:600;fill:#e8eef5">Scale</text>
-<text x="50" y="370" class="lbl2">~4,600 agent trials</text>
-<text x="50" y="391" class="lbl2">across 19 factor families</text>
-<rect x="348" y="316" width="402" height="142" rx="10" fill="#131d31" stroke="#d95926" stroke-width="1.6"/>
-<rect x="348" y="326" width="4" height="122" rx="2" fill="#d95926"/>
-<text x="366" y="345" style="font-size:18px;font-weight:600;fill:#e8eef5">Audit</text>
-<text x="366" y="370" class="lbl2">A documented holdout rule was never</text>
-<text x="366" y="391" class="lbl2">enforced in code → enforcing it removed</text>
-<text x="366" y="412" class="lbl2">197 of 670 archived factors (29%),</text>
-<text x="366" y="433" class="lbl2">then made it a schema check</text>
-<rect x="766" y="316" width="402" height="142" rx="10" fill="#131d31" stroke="#c98500" stroke-width="1.6"/>
-<rect x="766" y="326" width="4" height="122" rx="2" fill="#c98500"/>
-<text x="784" y="345" style="font-size:18px;font-weight:600;fill:#e8eef5">Attribution</text>
-<text x="784" y="370" class="lbl2">Best backtest's headline ratio came</text>
-<text x="784" y="391" class="lbl2">mostly from cash and market exposure;</text>
-<text x="784" y="412" class="lbl2">no significant alpha → repositioned</text>
-<text x="784" y="433" class="lbl2">as a research platform</text>
-<text x="32" y="492" class="lbl2" style="font-size:14px;fill:#7c8aa0">The audit also found the 2023 holdout was reused during the search, so all results are treated as exploratory.</text>
+<rect x="32" y="40" width="180" height="104" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="32" y="52" width="4" height="80" rx="2" fill="#e07a8a"/>
+<text x="52" y="70" style="font-size:18px;font-weight:600;fill:#e8eef5">LLM agent</text>
+<text x="52" y="96" class="lbl2">proposes factor</text>
+<text x="52" y="118" class="lbl2">expressions</text>
+<rect x="236" y="22" width="756" height="140" rx="14" fill="none" stroke="#aab6c8" stroke-opacity=".5" stroke-dasharray="6 6"/>
+<text x="252" y="46" class="cap">Evaluation module (agent not allowed to edit)</text>
+<rect x="254" y="58" width="164" height="84" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="254" y="70" width="4" height="60" rx="2" fill="#199e70"/>
+<text x="274" y="88" style="font-size:18px;font-weight:600;fill:#e8eef5">Discovery</text>
+<text x="274" y="114" class="lbl2">2021</text>
+<line x1="419" y1="100" x2="437" y2="100" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="440" y="58" width="164" height="84" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="440" y="70" width="4" height="60" rx="2" fill="#199e70"/>
+<text x="460" y="88" style="font-size:18px;font-weight:600;fill:#e8eef5">Validation</text>
+<text x="460" y="114" class="lbl2">2022</text>
+<line x1="605" y1="100" x2="623" y2="100" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="626" y="58" width="164" height="84" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="626" y="70" width="4" height="60" rx="2" fill="#199e70"/>
+<text x="646" y="88" style="font-size:18px;font-weight:600;fill:#e8eef5">Correlation</text>
+<text x="646" y="114" class="lbl2">screen vs archive</text>
+<line x1="791" y1="100" x2="809" y2="100" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="812" y="58" width="164" height="84" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="812" y="70" width="4" height="60" rx="2" fill="#199e70"/>
+<text x="832" y="88" style="font-size:18px;font-weight:600;fill:#e8eef5">Holdout</text>
+<text x="832" y="114" class="lbl2">2023</text>
+<line x1="213" y1="92" x2="252" y2="92" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<rect x="1016" y="40" width="152" height="104" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="1016" y="52" width="4" height="80" rx="2" fill="#c98500"/>
+<text x="1036" y="70" style="font-size:18px;font-weight:600;fill:#e8eef5">Archive</text>
+<text x="1036" y="96" class="lbl2">passed all</text>
+<text x="1036" y="118" class="lbl2">gates</text>
+<line x1="976" y1="92" x2="1014" y2="92" stroke="#aab6c8" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M1092,146 C1092,214 122,214 122,148" fill="none" stroke="#aab6c8" stroke-width="1.4" stroke-dasharray="5 6" marker-end="url(#arr)"/>
+<text x="607" y="226" text-anchor="middle" class="lbl2">results feed the next proposal</text>
+<rect x="32" y="252" width="300" height="146" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="32" y="264" width="4" height="122" rx="2" fill="#3987e5"/>
+<text x="52" y="282" style="font-size:18px;font-weight:600;fill:#e8eef5">Agent trials</text>
+<text x="52" y="308" class="lbl2">Trial counter reached 4,622;</text>
+<text x="52" y="330" class="lbl2">about 2,850 trials have records,</text>
+<text x="52" y="352" class="lbl2">across 19 factor families</text>
+<rect x="348" y="252" width="402" height="146" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="348" y="264" width="4" height="122" rx="2" fill="#199e70"/>
+<text x="368" y="282" style="font-size:18px;font-weight:600;fill:#e8eef5">Audit</text>
+<text x="368" y="308" class="lbl2">A documented holdout rule was never</text>
+<text x="368" y="330" class="lbl2">enforced in code. Enforcing it removed</text>
+<text x="368" y="352" class="lbl2">197 of 670 archived factors (29%);</text>
+<text x="368" y="374" class="lbl2">it is now a schema check.</text>
+<rect x="766" y="252" width="402" height="146" rx="10" fill="#131d31" stroke="#24304a" stroke-width="1.4"/>
+<rect x="766" y="264" width="4" height="122" rx="2" fill="#c98500"/>
+<text x="786" y="282" style="font-size:18px;font-weight:600;fill:#e8eef5">Attribution</text>
+<text x="786" y="308" class="lbl2">Best backtest's headline ratio came</text>
+<text x="786" y="330" class="lbl2">mostly from cash and market exposure,</text>
+<text x="786" y="352" class="lbl2">not stock selection. No significant</text>
+<text x="786" y="374" class="lbl2">alpha: now a research platform.</text>
+<text x="32" y="430" class="note">A later review found the 2023 holdout was reused during the search, so results are exploratory.</text>
 </svg>
