@@ -156,7 +156,10 @@ def arrow(x1, y1, x2, y2, dashed=False):
 
 
 # --------------------------------------------------------------------------- banner
-def banner():
+def banner(filename="banner.svg", *, height=280, font_size=98):
+    # Keep both crops centered on the same point in the original artwork.
+    top = 260 - height // 2
+    baseline = 260 + font_size * .35
     W, H = 1600, 500
     rnd = random.Random(357)
     ox, oy = W + 10, 262  # fibers converge at the right edge, like light leaving a cable
@@ -195,16 +198,14 @@ def banner():
         candles.append(f'<line x1="{x+4}" y1="{sy(hi):.1f}" x2="{x+4}" y2="{sy(lo):.1f}" stroke="{col}"/>'
                        f'<rect x="{x}" y="{sy(max(o,c)):.1f}" width="8" height="{max(abs(sy(o)-sy(c)),1.2):.1f}" fill="{col}"/>')
 
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
-<title id="t">Zijie (Frank) Guo, data systems for investment research and risk</title>
-<desc id="d">Banner: Zijie (Frank) Guo. Data systems for investment research and risk. MS in Applied Data Science at the University of Chicago, expected 2028. George Washington University, CFA Level I, Dongxing Securities, Financial Street Securities.</desc>
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{height}" viewBox="0 {top} {W} {height}" role="img" aria-labelledby="t">
+<title id="t">Zijie (Frank) Guo</title>
 <style>
 text{{font-family:{SANS}}}
 .pulse{{stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:60 1400;stroke-dashoffset:1460;animation:flow linear infinite;opacity:.75}}
 @keyframes flow{{to{{stroke-dashoffset:0}}}}
 .dot{{fill:#ffd9df;animation:tw 4.5s ease-in-out infinite}}
 @keyframes tw{{0%,100%{{opacity:.15}}50%{{opacity:.95}}}}
-.spark{{animation:tw 6s ease-in-out infinite}}
 {REDUCED}
 </style>
 <defs>
@@ -219,23 +220,15 @@ text{{font-family:{SANS}}}
 </linearGradient>
 <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
 <mask id="fiberMask"><rect width="{W}" height="{H}" fill="url(#fadeL)"/><g filter="url(#soft)" fill="#000"><rect x="40" y="170" width="1240" height="220"/><rect x="40" y="420" width="1420" height="50"/></g></mask>
-<linearGradient id="rule" gradientUnits="userSpaceOnUse" x1="84" y1="0" x2="1520" y2="0"><stop offset="0" stop-color="#c9d6e6" stop-opacity=".55"/><stop offset="1" stop-color="#c9d6e6" stop-opacity=".15"/></linearGradient>
 </defs>
 <rect width="{W}" height="{H}" fill="url(#bg)"/>
 <rect width="{W}" height="{H}" fill="url(#glow)"/>
 <g opacity=".07">{''.join(candles)}</g>
 <g mask="url(#fiberMask)">{''.join(fibers)}{''.join(pulses)}{''.join(dots)}</g>
 
-<g>
-<text x="80" y="262" style="font-size:94px;font-weight:300;letter-spacing:3px;fill:#e4f1f4">ZIJIE (FRANK) GUO</text>
-<text x="84" y="322" style="font-size:29px;font-weight:400;letter-spacing:3.2px;fill:#d7e2ea">DATA SYSTEMS FOR INVESTMENT RESEARCH AND RISK</text>
-<text x="84" y="364" style="font-size:24px;font-weight:400;letter-spacing:2.6px;fill:#d7e2ea">MS IN APPLIED DATA SCIENCE  ·  UNIVERSITY OF CHICAGO  ·  EXPECTED 2028</text>
-</g>
-<line x1="84" y1="408" x2="1520" y2="408" stroke="url(#rule)" stroke-width="1.6"/>
-<path class="spark" d="M1490,388 q4,16 20,20 q-16,4 -20,20 q-4,-16 -20,-20 q16,-4 20,-20z" fill="#d8dee8" fill-opacity=".55"/>
-<text x="84" y="452" style="font-size:20px;letter-spacing:2.4px;fill:#c5d0dc">GEORGE WASHINGTON UNIVERSITY  ·  CFA LEVEL I  ·  DONGXING SECURITIES  ·  FINANCIAL STREET SECURITIES</text>
+<text x="76" y="{baseline:.2f}" style="font-size:{font_size}px;font-weight:300;letter-spacing:3px;fill:#e4f1f4">ZIJIE (FRANK) GUO</text>
 </svg>"""
-    write("banner.svg", svg)
+    write(filename, svg)
 
 
 # --------------------------------------------------------------------------- insiders
@@ -434,4 +427,9 @@ def procurement():
 
 
 if __name__ == "__main__":
-    banner(); insiders(); harness(); experiment(); procurement()
+    banner()
+    banner("banner-mobile.svg", height=384, font_size=123)
+    insiders()
+    harness()
+    experiment()
+    procurement()
